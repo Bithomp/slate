@@ -88,6 +88,13 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 1st of December 2026
+
+- Documented `kyc=true` for <a href="#token-search-v3">**Token Search (v3)**</a>, <a href="#token-search">**Token Search**</a>, <a href="#list-of-tokens">**List of Tokens**</a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept">**accepted-token routes**</a>.
+- Updated <a href="#nft-minters">**NFT Minters**</a> with the minimal `list=minted&summary=false` response, cache duration, and `updatedAt`.
+- Documented the <a href="#transfer-and-swap-breakdown">**transfer and swap breakdown**</a> for <a href="#dapps">**DApps**</a>, <a href="#dapp">**DApp**</a>, <a href="#dapp-chart">**DApp Chart**</a>, and <a href="#transactions-chart">**Transactions Chart**</a>.
+- Documented `kyc`, `popular`, category filters, and `order=tvlHigh` for the <a href="#amms">**AMM list**</a> and <a href="#get-amm-pool-data-by-asset-pair">**AMM asset-pair search**</a>. Use `withoutNative=true` on the AMM list to exclude native-currency pools.
+
 ### 3rd of September 2026
 
 Two new DApp endpoints were added:
@@ -354,12 +361,6 @@ Two new query parameters: `search` and `searchLocations` were added to the <a hr
 
 - `search` — text to search for in NFTs.
 - `searchLocations` — comma-separated list of locations to search in.
-
-### 27th of November 2025
-
-2 new query parameters: `filterSpam` and `relevantOnly` were added to the <a href="#transactions-by-address">**Transactions by address**</a> API end-point.
-
-Now you can filter out known spam transactions and get only relevant transactions for an address.
 
 # Free Token Images
 
@@ -1070,7 +1071,11 @@ Parameter | Default | Description
 --------- | ------- | -----------
 currency | null | If set, only AMMs containing this currency (Asset1 or Asset2) will be returned. Format: `currency=XRP` or `currency=524C555344000000000000000000000000000000` (for RLUSD)
 currencyIssuer | null | currency issuer for `currency` in case of an IOU. Format: `currencyIssuer=rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq`
-order | `createdOld` | in which order the AMMs should be returned (`createdOld`, `createdNew`, `updatedOld`, `updatedNew`), `currencyHigh` - if you need to sort it by Asset1 or Asset2 balances, then specify also the `sortCurrency` parameter
+order | `createdOld` | Sort by `createdOld`, `createdNew`, `updatedOld`, `updatedNew`, or `tvlHigh` (highest total value locked first). Use `currencyHigh` with `sortCurrency` to sort by the balance of a specific asset.
+kyc | false | Set to `true` to filter pools by the Bithomp community-trusted token flag.
+popular | false | Set to `true` to filter pools by the Bithomp popular token flag.
+withoutNative | false | Set to `true` to exclude pools containing the native asset.
+`crypto`, `memes`, `stablecoin`, `community`, `rwa`, `mica` | false | Set the desired flags to `true`. The category flags are combined with OR, so matching any selected category is sufficient for the category filter.
 sortCurrency | null | If you want to sort by Asset1 or Asset2 balances, make sure `order` is set to `currencyHigh` and `sortCurrency` is set as for example `XRP`
 sortCurrencyIssuer | null | currency issuer for `sortCurrency` in case of an IOU
 voteSlots | true | change to false if you do not need voteSlots to reduce the response size
@@ -1718,6 +1723,12 @@ Parameter | Default | Description
 ledgerIndex | null | ledger index (if set the request will return data for that ledger index)
 ledgerTimestamp | null | ISO timestamp or unix timestamp (if set the request will return data for that timestamp)
 holders | false | (available on paid plans only) If set to true, the result will also include a current `holders` count (not returned for historical request with `ledgerIndex`or `ledgerTimestamp`). This is the number of unique LP token holders.
+kyc | false | Set to `true` to filter pools by the Bithomp community-trusted token flag.
+popular | false | Set to `true` to filter pools by the Bithomp popular token flag.
+`crypto`, `memes`, `stablecoin`, `community`, `rwa`, `mica` | false | Set the desired flags to `true`. The category flags are combined with OR, so matching any selected category is sufficient for the category filter.
+order | null | Use `tvlHigh` to return pools with the highest total value locked first.
+
+Use <a href="#amms">the AMM list</a> with `withoutNative=true` to list pools that contain only issued assets.
 
 # NFT (XLS-20)
 
@@ -3216,56 +3227,29 @@ print $data;
 
 ```json
 {
-  {
-    "period": "all",
-    "summary": {
-      "minted": 1873080,
-      "mintedAndBurned": 306224,
-      "burned": 306224
-    },
-    "marketplaces": [
-      {
-        "marketplace": "unknown",
-        "minted": 616658,
-        "mintedAndBurned": 186176,
-        "burned": 186176
-      },
-      {
-        "marketplace": "onxrp.com",
-        "minted": 299713,
-        "mintedAndBurned": 22778,
-        "burned": 22778
-      },
-      {
-        "marketplace": "xmart.art",
-        "minted": 261204,
-        "mintedAndBurned": 16843,
-        "burned": 16843
-      },
-      {
-        "marketplace": "xrp.cafe",
-        "minted": 186707,
-        "mintedAndBurned": 3785,
-        "burned": 3785
-      },
-      {
-        "marketplace": "xrpnft.com",
-        "minted": 153240,
-        "mintedAndBurned": 49818,
-        "burned": 49818
-      },
-      {
-        "marketplace": "sologenic.org",
-        "minted": 98900,
-        "mintedAndBurned": 6210,
-        "burned": 6210
-      }
-    ]
-  }
+  "period": "week",
+  "updatedAt": 1796122662,
+  "summary": {
+    "minted": 7786,
+    "mintedWithMetadata": 7766,
+    "mintedAndBurned": 270,
+    "burned": 3858
+  },
+  "marketplaces": [
+    {
+      "marketplace": "xrp.cafe",
+      "minted": 3621,
+      "mintedWithMetadata": 3621,
+      "mintedAndBurned": 23,
+      "burned": 514
+    }
+  ]
 }
 ```
 
-This endpoint retrieves NFT minters on XRPL for a specified period of time
+> The example shows one marketplace from the full response.
+
+This endpoint retrieves NFT mint and burn statistics by marketplace on the XRP Ledger. Responses are cached for intervals from five minutes to one day, depending on `period`. The `updatedAt` field gives the cache generation time as a Unix timestamp in seconds.
 
 ### HTTP Request
 
@@ -3275,9 +3259,25 @@ This endpoint retrieves NFT minters on XRPL for a specified period of time
 
 Parameter | Default | Description
 --------- | ------- | -----------
-list | `all` | Marketplace list to return: `all` or `minted`.
-summary | true | Whether to include the `summary` object in the response. Can be `true` or `false`.
+list | `all` | Use `all` for all available marketplace counts or `minted` for mint counts only.
+summary | true | Set to `false` to omit the aggregate `summary` object.
 period | `all` | A time period, all time all, last 24h day, last 7 days week, last 30 days month, last 365 days year or as timestamps from..to, examples: `1671490800000..1671663600000` or `2022-12-20T00:00:00.000Z..2022-12-22T00:00:00.000Z`
+
+### Minimal mint counts
+
+`GET https://bithomp.com/api/v2/nft-marketplaces?period=year&list=minted&summary=false`
+
+The response includes the period, cache generation time, and each marketplace's mint count.
+
+```json
+{
+  "period": "year",
+  "updatedAt": 1796123530,
+  "marketplaces": [
+    { "marketplace": "xrp.cafe", "minted": 396479 }
+  ]
+}
+```
 
 ## NFT Mint Chart
 
@@ -4866,6 +4866,24 @@ order | null | Sort the returned dapps. Options: `performingAddressHigh`, `volum
 limit | null | The maximum number of dapps to return. By default, all dapps are returned.
 externalSigning | null | Set to `true` to return dapps that support external signing.
 
+### Transfer and swap breakdown
+
+The daily report provides separate counts, amounts, and fiat totals for direct transfers, swaps that deliver to a different account, and swaps within the same account. Use `period=day` for a DApp summary or `span=day` for a DApp chart. The <a href="#transactions-chart">network transactions chart</a> reports daily points.
+
+Field | Type | Description
+----- | ---- | -----------
+directTransfers | Number | Direct transfer transaction count.
+directTransfersAmount | Number or String | Direct transfer volume in drops.
+directTransfersInFiats | Object | Direct transfer volume by requested fiat currency.
+swapTransfers | Number | Transaction count for swaps that deliver to a different account.
+swapTransfersAmount | Number or String | Volume of swaps that deliver to a different account, in drops.
+swapTransfersInFiats | Object | Volume of swaps that deliver to a different account, by requested fiat currency.
+swapSelf | Number | Transaction count for swaps within the same account.
+swapSelfAmount | Number or String | Volume of swaps within the same account, in drops.
+swapSelfInFiats | Object | Volume of swaps within the same account, by requested fiat currency.
+
+Set `convertCurrencies` to request the fiat maps. Their values can be decimal strings or `null`. A map can be empty, and older or non-daily reports can have incomplete breakdowns.
+
 ## DApp
 
 ```shell
@@ -5063,6 +5081,8 @@ previousPeriodMode | `rolling` | The comparison mode used when `previousPeriod=t
 convertCurrencies | null | A currency code (e.g. `usd`, `eur`) to include fiat equivalents for `totalSent` and `totalFees` amounts in the response.
 dappDetails | `false` | Set to `true` to include DApp metadata in `dappDetails`.
 
+Daily summaries include the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available.
+
 ## DApp Chart
 
 ```shell
@@ -5213,6 +5233,8 @@ sourceTag | Number | Source tag identifying the dapp.
 convertCurrencies | Array | Currency codes used for converted totals.
 period | String | Requested chart period.
 span | String | Requested chart-point interval.
+
+Daily chart points (`span=day`) include the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available.
 
 ## DApp Transactions
 
@@ -6113,7 +6135,10 @@ print $acceptedTokens;
 This endpoint retrieves a list of tokens that the address can accept (has trustlines for with limit over 0 and the user is authorised to hold, all the issued tokens by the address, native currency if no flag "disallowXRP").
 
 ### HTTP Request
-`GET https://bithomp.com/api/v2/address/<address>/acceptedTokens`
+- `GET https://bithomp.com/api/v2/address/<address>/acceptedTokens`
+- `GET https://bithomp.com/api/v2/trustlines/tokens/destinations/<address>`
+
+Both routes return the accepted tokens for the destination address and use the same query parameters.
 
 ### URL Parameters
 Parameter | Description
@@ -6123,7 +6148,7 @@ address | The address, can be old r-address or a new X-address
 ### Query Parameters
 Parameter | Default | Description
 --------- | ------- | -----------
-kyc | false | If set to `true`, returns only tokens trusted by the community. If `false` or omitted, no KYC filter is applied.
+kyc | false | Set to `true` to filter by the Bithomp community-trusted token flag. The native asset can still be returned when the destination accepts it.
 order | rating | The order of the tokens in the response. Can be `rating`, `trustlinesHigh`, `holdersHigh`.
 issuer | null | If set, the response will only include tokens issued by the specified issuer address.
 currency | null | If set, the response will only include tokens with the specified currency code.
@@ -7387,7 +7412,7 @@ This endpoint retrieves a list of tokens (IOUs) on the Ledger.
 ### Query Parameters
 Parameter | Default | Description
 --------- | ------- | -----------
-kyc | false | If set to `true`, returns only tokens trusted by the community. If `false` or omitted, no KYC filter is applied.
+kyc | false | Set to `true` to filter by the Bithomp community-trusted token flag.
 convertCurrencies | null | (Only available on paid API plans) A single currency code to convert the token price into.  Supported currencies: usd, eur, jpy, gbp, aud, cad, chf, cny, hkd, nzd, sek, krw, sgd, nok, mxn, inr, rub, zar, try, brl, twd, dkk, pln, thb, idr, huf, czk, ils, clp, php, aed, sar, myr, ars, bdt, bhd, kwd, ngn, uah, vnd. Example: `convertCurrencies=usd`
 statistics | false | (Only available on Standard plan and higher) If set to true, the response will include additional statistics for each token, such as active holders, sell and buy volume, unique sellers and buyers, DEXes, DEX transactions, mint and burn volumes, transfer volumes, rippling volumes, mint and burn transactions, transfer transactions, unique accounts, unique DEX accounts, price in XRP, and market cap.
 priceNativeCurrencySpot | false | If set to true, each token item will include `priceNativeCurrencySpot`, the spot price in the native currency (XRP/XAH).
@@ -8319,9 +8344,64 @@ item     | The item to search for. It can be part of an issuer address, currency
 ### Query Parameters
 Parameter | Default | Description
 --------- | ------- | -----------
-kyc | false | If set to `true`, returns only tokens trusted by the community. If `false` or omitted, no KYC filter is applied.
+kyc | false | Set to `true` to filter by the Bithomp community-trusted token flag.
 lptokens | true | If set to false, the response will exclude LP tokens. By default, LP tokens are included in the response.
 currencyDetails | false | If set to true, the response will include additional details for each currency, usefull to get address details (usernames, service names) for each issuer of the currency and for LP token details. NOTE: This will change the response structure!
+
+## Token Search (v3)
+
+```shell
+curl "https://bithomp.com/api/v3/tokens/search/RLU?kyc=true" \
+  -H "x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"
+```
+
+```javascript
+function searchTokens(json) {
+  console.log(json.tokens);
+}
+bithompRequest("https://bithomp.com/api/v3/tokens/search/RLU?kyc=true", searchTokens);
+```
+
+```php
+$data = curl_bithomp("https://bithomp.com/api/v3/tokens/search/RLU?kyc=true");
+print $data;
+```
+
+> Selected fields from a matching token:
+
+```json
+{
+  "kyc": true,
+  "tokens": [
+    {
+      "token": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De:524C555344000000000000000000000000000000",
+      "issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+      "currency": "524C555344000000000000000000000000000000",
+      "name": "Ripple USD",
+      "kyc": true
+    }
+  ]
+}
+```
+
+Searches the token directory by a search item such as a currency code or issuer address.
+
+### HTTP Request
+
+`GET https://bithomp.com/api/v3/tokens/search/<item>`
+
+### URL Parameters
+
+Parameter | Description
+--------- | -----------
+item | URL-encoded search text.
+
+### Query Parameters
+
+Parameter | Default | Description
+--------- | ------- | -----------
+kyc | false | Set to `true` to filter by the Bithomp community-trusted token flag.
+
 
 ## Token Issuer Search 
 
@@ -9096,6 +9176,62 @@ id | (Optional) A calculated hash of the signed transaction
 signedTransaction | A blob of signed transaction to submit
 
 # Transactions
+
+## Transactions Chart
+
+```shell
+curl "https://bithomp.com/api/v2/transactions/chart?period=week&convertCurrencies=usd" \
+  -H "x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"
+```
+
+```javascript
+function getChart(json) {
+  console.log(json.chart);
+}
+bithompRequest("https://bithomp.com/api/v2/transactions/chart?period=week&convertCurrencies=usd", getChart);
+```
+
+```php
+$data = curl_bithomp("https://bithomp.com/api/v2/transactions/chart?period=week&convertCurrencies=usd");
+print $data;
+```
+
+> Selected fields from a daily chart point:
+
+```json
+{
+  "period": "week",
+  "convertCurrencies": ["usd"],
+  "chart": [
+    {
+      "time": 1795564799,
+      "directTransfers": 361831,
+      "directTransfersAmount": "1065075172792576",
+      "directTransfersInFiats": { "usd": "990900947.1046" },
+      "swapTransfers": 0,
+      "swapTransfersAmount": "0",
+      "swapTransfersInFiats": { "usd": null },
+      "swapSelf": 73999,
+      "swapSelfAmount": "8174408418101",
+      "swapSelfInFiats": { "usd": "7589856.6856" }
+    }
+  ]
+}
+```
+
+Returns daily network-wide transaction statistics, including transaction types and results, unique address counts, sent amounts, fees, and the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available. Each point's `time` is the Unix timestamp in seconds at the end of the daily interval.
+
+### HTTP Request
+
+`GET https://bithomp.com/api/v2/transactions/chart`
+
+### Query Parameters
+
+Parameter | Default | Description
+--------- | ------- | -----------
+period | `month` | Chart range. Supported values are `week`, `month`, `year`, and `all`.
+convertCurrencies | null | Fiat currency code for converted amounts, for example `usd` or `eur`.
+
 
 ## Transactions by address
 
