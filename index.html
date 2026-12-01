@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#1st-of-december-2026" class="toc-h2 toc-link" data-title="1st of December 2026">1st of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#3rd-of-september-2026" class="toc-h2 toc-link" data-title="3rd of September 2026">3rd of September 2026</a>
                   </li>
                   <li>
@@ -384,9 +387,6 @@
                   </li>
                   <li>
                     <a href="#19th-of-january-2026" class="toc-h2 toc-link" data-title="19th of January 2026">19th of January 2026</a>
-                  </li>
-                  <li>
-                    <a href="#27th-of-november-2025" class="toc-h2 toc-link" data-title="27th of November 2025">27th of November 2025</a>
                   </li>
               </ul>
           </li>
@@ -743,6 +743,9 @@
                     <a href="#token-search" class="toc-h2 toc-link" data-title="Token Search">Token Search</a>
                   </li>
                   <li>
+                    <a href="#token-search-v3" class="toc-h2 toc-link" data-title="Token Search (v3)">Token Search (v3)</a>
+                  </li>
+                  <li>
                     <a href="#token-issuer-search" class="toc-h2 toc-link" data-title="Token Issuer Search">Token Issuer Search</a>
                   </li>
                   <li>
@@ -787,6 +790,9 @@
           <li>
             <a href="#transactions" class="toc-h1 toc-link" data-title="Transactions">Transactions</a>
               <ul class="toc-list-h2">
+                  <li>
+                    <a href="#transactions-chart" class="toc-h2 toc-link" data-title="Transactions Chart">Transactions Chart</a>
+                  </li>
                   <li>
                     <a href="#transactions-by-address" class="toc-h2 toc-link" data-title="Transactions by address">Transactions by address</a>
                   </li>
@@ -1012,7 +1018,14 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='3rd-of-september-2026'>3rd of September 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='1st-of-december-2026'>1st of December 2026</h3>
+<ul>
+<li>Documented <code>kyc=true</code> for <a href="#token-search-v3"><strong>Token Search (v3)</strong></a>, <a href="#token-search"><strong>Token Search</strong></a>, <a href="#list-of-tokens"><strong>List of Tokens</strong></a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept"><strong>accepted-token routes</strong></a>.</li>
+<li>Updated <a href="#nft-minters"><strong>NFT Minters</strong></a> with the minimal <code>list=minted&amp;summary=false</code> response, cache duration, and <code>updatedAt</code>.</li>
+<li>Documented the <a href="#transfer-and-swap-breakdown"><strong>transfer and swap breakdown</strong></a> for <a href="#dapps"><strong>DApps</strong></a>, <a href="#dapp"><strong>DApp</strong></a>, <a href="#dapp-chart"><strong>DApp Chart</strong></a>, and <a href="#transactions-chart"><strong>Transactions Chart</strong></a>.</li>
+<li>Documented <code>kyc</code>, <code>popular</code>, category filters, and <code>order=tvlHigh</code> for the <a href="#amms"><strong>AMM list</strong></a> and <a href="#get-amm-pool-data-by-asset-pair"><strong>AMM asset-pair search</strong></a>. Use <code>withoutNative=true</code> on the AMM list to exclude native-currency pools.</li>
+</ul>
+<h3 id='3rd-of-september-2026'>3rd of September 2026</h3>
 <p>Two new DApp endpoints were added:</p>
 
 <ul>
@@ -1277,10 +1290,6 @@
 <li><code>search</code> — text to search for in NFTs.</li>
 <li><code>searchLocations</code> — comma-separated list of locations to search in.</li>
 </ul>
-<h3 id='27th-of-november-2025'>27th of November 2025</h3>
-<p>2 new query parameters: <code>filterSpam</code> and <code>relevantOnly</code> were added to the <a href="#transactions-by-address"><strong>Transactions by address</strong></a> API end-point.</p>
-
-<p>Now you can filter out known spam transactions and get only relevant transactions for an address.</p>
 <h1 id='free-token-images'>Free Token Images</h1>
 <p>You can easily display token images for XRPL and Xahau tokens using the Bithomp token image service. No registration is required.</p>
 
@@ -1957,7 +1966,27 @@ Exclude unnecessary parameters to make your request faster.
 <tr>
 <td>order</td>
 <td><code>createdOld</code></td>
-<td>in which order the AMMs should be returned (<code>createdOld</code>, <code>createdNew</code>, <code>updatedOld</code>, <code>updatedNew</code>), <code>currencyHigh</code> - if you need to sort it by Asset1 or Asset2 balances, then specify also the <code>sortCurrency</code> parameter</td>
+<td>Sort by <code>createdOld</code>, <code>createdNew</code>, <code>updatedOld</code>, <code>updatedNew</code>, or <code>tvlHigh</code> (highest total value locked first). Use <code>currencyHigh</code> with <code>sortCurrency</code> to sort by the balance of a specific asset.</td>
+</tr>
+<tr>
+<td>kyc</td>
+<td>false</td>
+<td>Set to <code>true</code> to filter pools by the Bithomp community-trusted token flag.</td>
+</tr>
+<tr>
+<td>popular</td>
+<td>false</td>
+<td>Set to <code>true</code> to filter pools by the Bithomp popular token flag.</td>
+</tr>
+<tr>
+<td>withoutNative</td>
+<td>false</td>
+<td>Set to <code>true</code> to exclude pools containing the native asset.</td>
+</tr>
+<tr>
+<td><code>crypto</code>, <code>memes</code>, <code>stablecoin</code>, <code>community</code>, <code>rwa</code>, <code>mica</code></td>
+<td>false</td>
+<td>Set the desired flags to <code>true</code>. The category flags are combined with OR, so matching any selected category is sufficient for the category filter.</td>
 </tr>
 <tr>
 <td>sortCurrency</td>
@@ -2804,7 +2833,29 @@ Exclude unnecessary parameters to make your request faster.
 <td>false</td>
 <td>(available on paid plans only) If set to true, the result will also include a current <code>holders</code> count (not returned for historical request with <code>ledgerIndex</code>or <code>ledgerTimestamp</code>). This is the number of unique LP token holders.</td>
 </tr>
+<tr>
+<td>kyc</td>
+<td>false</td>
+<td>Set to <code>true</code> to filter pools by the Bithomp community-trusted token flag.</td>
+</tr>
+<tr>
+<td>popular</td>
+<td>false</td>
+<td>Set to <code>true</code> to filter pools by the Bithomp popular token flag.</td>
+</tr>
+<tr>
+<td><code>crypto</code>, <code>memes</code>, <code>stablecoin</code>, <code>community</code>, <code>rwa</code>, <code>mica</code></td>
+<td>false</td>
+<td>Set the desired flags to <code>true</code>. The category flags are combined with OR, so matching any selected category is sufficient for the category filter.</td>
+</tr>
+<tr>
+<td>order</td>
+<td>null</td>
+<td>Use <code>tvlHigh</code> to return pools with the highest total value locked first.</td>
+</tr>
 </tbody></table>
+
+<p>Use <a href="#amms">the AMM list</a> with <code>withoutNative=true</code> to list pools that contain only issued assets.</p>
 <h1 id='nft-xls-20'>NFT (XLS-20)</h1>
 <aside class="warning">
 The URLs returned in `assets` are hosted by the Bithomp CDN and are not unlimited-download links. Loading an image, video, preview, or thumbnail is a CDN delivery counted separately from API requests against the daily and monthly limits of your <a href="#nft-content-plans">NFT Content Plan</a>. Your API tier includes the content plan listed in <a href="#price-and-limits">Price and Limits</a>; if you need more CDN traffic, contact our support team to purchase a higher NFT Content Plan.
@@ -4659,55 +4710,30 @@ If you need the freshest ledger state (for example, right after a transaction), 
 <p>The above command returns JSON structured like this:</p>
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
-  </span><span class="p">{</span><span class="w">
-    </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all"</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-      </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">1873080</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">306224</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">306224</span><span class="w">
-    </span><span class="p">},</span><span class="w">
-    </span><span class="nl">"marketplaces"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unknown"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">616658</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">186176</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">186176</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"onxrp.com"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">299713</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">22778</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">22778</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xmart.art"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">261204</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">16843</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">16843</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xrp.cafe"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">186707</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">3785</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">3785</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xrpnft.com"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">153240</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">49818</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">49818</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sologenic.org"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">98900</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">6210</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">6210</span><span class="w">
-      </span><span class="p">}</span><span class="w">
-    </span><span class="p">]</span><span class="w">
-  </span><span class="p">}</span><span class="w">
+  </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"week"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796122662</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"summary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">7786</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"mintedWithMetadata"</span><span class="p">:</span><span class="w"> </span><span class="mi">7766</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">270</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">3858</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"marketplaces"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xrp.cafe"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">3621</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"mintedWithMetadata"</span><span class="p">:</span><span class="w"> </span><span class="mi">3621</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"mintedAndBurned"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="mi">514</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
-<p>This endpoint retrieves NFT minters on XRPL for a specified period of time</p>
+<blockquote>
+<p>The example shows one marketplace from the full response.</p>
+</blockquote>
+
+<p>This endpoint retrieves NFT mint and burn statistics by marketplace on the XRP Ledger. Responses are cached for intervals from five minutes to one day, depending on <code>period</code>. The <code>updatedAt</code> field gives the cache generation time as a Unix timestamp in seconds.</p>
 <h3 id='http-request-21'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/nft-marketplaces</code></p>
 <h3 id='query-parameters-20'>Query Parameters</h3>
@@ -4721,12 +4747,12 @@ If you need the freshest ledger state (for example, right after a transaction), 
 <tr>
 <td>list</td>
 <td><code>all</code></td>
-<td>Marketplace list to return: <code>all</code> or <code>minted</code>.</td>
+<td>Use <code>all</code> for all available marketplace counts or <code>minted</code> for mint counts only.</td>
 </tr>
 <tr>
 <td>summary</td>
 <td>true</td>
-<td>Whether to include the <code>summary</code> object in the response. Can be <code>true</code> or <code>false</code>.</td>
+<td>Set to <code>false</code> to omit the aggregate <code>summary</code> object.</td>
 </tr>
 <tr>
 <td>period</td>
@@ -4734,7 +4760,18 @@ If you need the freshest ledger state (for example, right after a transaction), 
 <td>A time period, all time all, last 24h day, last 7 days week, last 30 days month, last 365 days year or as timestamps from..to, examples: <code>1671490800000..1671663600000</code> or <code>2022-12-20T00:00:00.000Z..2022-12-22T00:00:00.000Z</code></td>
 </tr>
 </tbody></table>
-<h2 id='nft-mint-chart'>NFT Mint Chart</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/nft-chart?span=day&amp;period=month"</span>
+<h3 id='minimal-mint-counts'>Minimal mint counts</h3>
+<p><code>GET https://bithomp.com/api/v2/nft-marketplaces?period=year&amp;list=minted&amp;summary=false</code></p>
+
+<p>The response includes the period, cache generation time, and each marketplace&#39;s mint count.</p>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"year"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796123530</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"marketplaces"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"marketplace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xrp.cafe"</span><span class="p">,</span><span class="w"> </span><span class="nl">"minted"</span><span class="p">:</span><span class="w"> </span><span class="mi">396479</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h2 id='nft-mint-chart'>NFT Mint Chart</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/nft-chart?span=day&amp;period=month"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">getData</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span>
@@ -6629,6 +6666,64 @@ Before downloading the whole list again you can check if it was updated here: <a
 <td>Set to <code>true</code> to return dapps that support external signing.</td>
 </tr>
 </tbody></table>
+<h3 id='transfer-and-swap-breakdown'>Transfer and swap breakdown</h3>
+<p>The daily report provides separate counts, amounts, and fiat totals for direct transfers, swaps that deliver to a different account, and swaps within the same account. Use <code>period=day</code> for a DApp summary or <code>span=day</code> for a DApp chart. The <a href="#transactions-chart">network transactions chart</a> reports daily points.</p>
+
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>directTransfers</td>
+<td>Number</td>
+<td>Direct transfer transaction count.</td>
+</tr>
+<tr>
+<td>directTransfersAmount</td>
+<td>Number or String</td>
+<td>Direct transfer volume in drops.</td>
+</tr>
+<tr>
+<td>directTransfersInFiats</td>
+<td>Object</td>
+<td>Direct transfer volume by requested fiat currency.</td>
+</tr>
+<tr>
+<td>swapTransfers</td>
+<td>Number</td>
+<td>Transaction count for swaps that deliver to a different account.</td>
+</tr>
+<tr>
+<td>swapTransfersAmount</td>
+<td>Number or String</td>
+<td>Volume of swaps that deliver to a different account, in drops.</td>
+</tr>
+<tr>
+<td>swapTransfersInFiats</td>
+<td>Object</td>
+<td>Volume of swaps that deliver to a different account, by requested fiat currency.</td>
+</tr>
+<tr>
+<td>swapSelf</td>
+<td>Number</td>
+<td>Transaction count for swaps within the same account.</td>
+</tr>
+<tr>
+<td>swapSelfAmount</td>
+<td>Number or String</td>
+<td>Volume of swaps within the same account, in drops.</td>
+</tr>
+<tr>
+<td>swapSelfInFiats</td>
+<td>Object</td>
+<td>Volume of swaps within the same account, by requested fiat currency.</td>
+</tr>
+</tbody></table>
+
+<p>Set <code>convertCurrencies</code> to request the fiat maps. Their values can be decimal strings or <code>null</code>. A map can be empty, and older or non-daily reports can have incomplete breakdowns.</p>
 <h2 id='dapp'>DApp</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/dapp/2606210014?previousPeriod=true&amp;period=day&amp;dappDetails=true"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">getDApp</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
@@ -6842,6 +6937,8 @@ Before downloading the whole list again you can check if it was updated here: <a
 <td>Set to <code>true</code> to include DApp metadata in <code>dappDetails</code>.</td>
 </tr>
 </tbody></table>
+
+<p>Daily summaries include the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available.</p>
 <h2 id='dapp-chart'>DApp Chart</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/dapp/42697468/chart?period=week&amp;span=day&amp;convertCurrencies=usd"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">getDAppChart</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
@@ -7077,6 +7174,8 @@ Before downloading the whole list again you can check if it was updated here: <a
 <td>Requested chart-point interval.</td>
 </tr>
 </tbody></table>
+
+<p>Daily chart points (<code>span=day</code>) include the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available.</p>
 <h2 id='dapp-transactions'>DApp Transactions</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/dapp/42697468/transactions?limit=1&amp;convertCurrencies=usd&amp;currencyDetails=true"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">getDAppTransactions</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
@@ -8114,7 +8213,12 @@ It is similar to <code>/v2/address/&lt;address&gt;</code>, but <code>/v2/address
 </span></code></pre></div>
 <p>This endpoint retrieves a list of tokens that the address can accept (has trustlines for with limit over 0 and the user is authorised to hold, all the issued tokens by the address, native currency if no flag &quot;disallowXRP&quot;).</p>
 <h3 id='http-request-47'>HTTP Request</h3>
-<p><code>GET https://bithomp.com/api/v2/address/&lt;address&gt;/acceptedTokens</code></p>
+<ul>
+<li><code>GET https://bithomp.com/api/v2/address/&lt;address&gt;/acceptedTokens</code></li>
+<li><code>GET https://bithomp.com/api/v2/trustlines/tokens/destinations/&lt;address&gt;</code></li>
+</ul>
+
+<p>Both routes return the accepted tokens for the destination address and use the same query parameters.</p>
 <h3 id='url-parameters-22'>URL Parameters</h3>
 <table><thead>
 <tr>
@@ -8138,7 +8242,7 @@ It is similar to <code>/v2/address/&lt;address&gt;</code>, but <code>/v2/address
 <tr>
 <td>kyc</td>
 <td>false</td>
-<td>If set to <code>true</code>, returns only tokens trusted by the community. If <code>false</code> or omitted, no KYC filter is applied.</td>
+<td>Set to <code>true</code> to filter by the Bithomp community-trusted token flag. The native asset can still be returned when the destination accepts it.</td>
 </tr>
 <tr>
 <td>order</td>
@@ -9329,7 +9433,7 @@ You can retrieve information for MANY currencies in one request:
 <tr>
 <td>kyc</td>
 <td>false</td>
-<td>If set to <code>true</code>, returns only tokens trusted by the community. If <code>false</code> or omitted, no KYC filter is applied.</td>
+<td>Set to <code>true</code> to filter by the Bithomp community-trusted token flag.</td>
 </tr>
 <tr>
 <td>convertCurrencies</td>
@@ -10641,7 +10745,7 @@ You can retrieve information for MANY currencies in one request:
 <tr>
 <td>kyc</td>
 <td>false</td>
-<td>If set to <code>true</code>, returns only tokens trusted by the community. If <code>false</code> or omitted, no KYC filter is applied.</td>
+<td>Set to <code>true</code> to filter by the Bithomp community-trusted token flag.</td>
 </tr>
 <tr>
 <td>lptokens</td>
@@ -10652,6 +10756,60 @@ You can retrieve information for MANY currencies in one request:
 <td>currencyDetails</td>
 <td>false</td>
 <td>If set to true, the response will include additional details for each currency, usefull to get address details (usernames, service names) for each issuer of the currency and for LP token details. NOTE: This will change the response structure!</td>
+</tr>
+</tbody></table>
+<h2 id='token-search-v3'>Token Search (v3)</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v3/tokens/search/RLU?kyc=true"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
+</code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">searchTokens</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">tokens</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">bithompRequest</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://bithomp.com/api/v3/tokens/search/RLU?kyc=true</span><span class="dl">"</span><span class="p">,</span> <span class="nx">searchTokens</span><span class="p">);</span>
+</code></pre></div><div class="highlight"><pre class="highlight php tab-php"><code><span class="nv">$data</span> <span class="o">=</span> <span class="nf">curl_bithomp</span><span class="p">(</span><span class="s2">"https://bithomp.com/api/v3/tokens/search/RLU?kyc=true"</span><span class="p">);</span>
+<span class="k">print</span> <span class="nv">$data</span><span class="p">;</span>
+</code></pre></div>
+<blockquote>
+<p>Selected fields from a matching token:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"kyc"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"tokens"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De:524C555344000000000000000000000000000000"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"524C555344000000000000000000000000000000"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ripple USD"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"kyc"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Searches the token directory by a search item such as a currency code or issuer address.</p>
+<h3 id='http-request-72'>HTTP Request</h3>
+<p><code>GET https://bithomp.com/api/v3/tokens/search/&lt;item&gt;</code></p>
+<h3 id='url-parameters-39'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>item</td>
+<td>URL-encoded search text.</td>
+</tr>
+</tbody></table>
+<h3 id='query-parameters-52'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>kyc</td>
+<td>false</td>
+<td>Set to <code>true</code> to filter by the Bithomp community-trusted token flag.</td>
 </tr>
 </tbody></table>
 <h2 id='token-issuer-search'>Token Issuer Search</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/trustlines/issuers/search/rMx"</span>
@@ -10686,9 +10844,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for token issuers on the Ledger by a given item or a part of it (issuer address, username, service name, domain etc.).</p>
-<h3 id='http-request-72'>HTTP Request</h3>
+<h3 id='http-request-73'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/issuers/search/&lt;item&gt;</code></p>
-<h3 id='url-parameters-39'>URL Parameters</h3>
+<h3 id='url-parameters-40'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -10721,9 +10879,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for currencies (HEX or 3-characters) on the Ledger by a given name or a part of it (currency code, currency name.).</p>
-<h3 id='http-request-73'>HTTP Request</h3>
+<h3 id='http-request-74'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/currencies/search/&lt;item&gt;</code></p>
-<h3 id='url-parameters-40'>URL Parameters</h3>
+<h3 id='url-parameters-41'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -10735,7 +10893,7 @@ You can retrieve information for MANY currencies in one request:
 <td>The item to search for. It can be part of a currency code, currency name, or a full currency code, currency name.</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-52'>Query Parameters</h3>
+<h3 id='query-parameters-53'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -10811,9 +10969,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a list of Multi Purpose Tokens (MPT) on the Ledger.</p>
-<h3 id='http-request-74'>HTTP Request</h3>
+<h3 id='http-request-75'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptokens</code></p>
-<h3 id='query-parameters-53'>Query Parameters</h3>
+<h3 id='query-parameters-54'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -10904,9 +11062,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves information for a specific Multi Purpose Token (MPT) on the Ledger.</p>
-<h3 id='http-request-75'>HTTP Request</h3>
+<h3 id='http-request-76'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptoken/&lt;mptokenIssuanceID&gt;</code></p>
-<h3 id='url-parameters-41'>URL Parameters</h3>
+<h3 id='url-parameters-42'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -10979,9 +11137,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for Multi Purpose Tokens (MPT) on the Ledger by a given item or a part of it (currency code, currency name, issuer address, username, service name, domain etc.).</p>
-<h3 id='http-request-76'>HTTP Request</h3>
+<h3 id='http-request-77'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptokens/search/&lt;item&gt;</code></p>
-<h3 id='url-parameters-42'>URL Parameters</h3>
+<h3 id='url-parameters-43'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11018,9 +11176,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for Multi Purpose Token (MPT) issuers on the Ledger by a given item or a part of it (issuer address, username, service name, domain etc.).</p>
-<h3 id='http-request-77'>HTTP Request</h3>
+<h3 id='http-request-78'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptokens/issuers/search/&lt;item&gt;</code></p>
-<h3 id='url-parameters-43'>URL Parameters</h3>
+<h3 id='url-parameters-44'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11032,7 +11190,7 @@ You can retrieve information for MANY currencies in one request:
 <td>The item to search for. It can be part of an issuer address, username, service name, domain, or a full issuer address, username, service name, domain.</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-54'>Query Parameters</h3>
+<h3 id='query-parameters-55'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11067,9 +11225,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for Multi Purpose Token (MPT) currencies on the Ledger by a given name or a part of it (currency code, currency name.).</p>
-<h3 id='http-request-78'>HTTP Request</h3>
+<h3 id='http-request-79'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptokens/currencies/search/&lt;item&gt;</code></p>
-<h3 id='url-parameters-44'>URL Parameters</h3>
+<h3 id='url-parameters-45'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11081,7 +11239,7 @@ You can retrieve information for MANY currencies in one request:
 <td>The item to search for. It can be part of a currency code, currency name, or a full currency code, currency name.</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-55'>Query Parameters</h3>
+<h3 id='query-parameters-56'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11269,9 +11427,9 @@ Page on bithomp that displays it:
   https://bithomp.com/tx/277EE666435B4A5AB50FA7391E9D202D74EB29AEE56BA8E9D82E631BFD31F41F
 </a>.
 Add <code>?lang=&lt;language&gt;</code> (for example <code>?lang=zh</code>) to force the language and <code>?fiat=&lt;code&gt;</code> (for example <code>?fiat=cad</code>) to force fiat, without changing saved user preferences.</p>
-<h3 id='http-request-79'>HTTP Request</h3>
+<h3 id='http-request-80'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/transaction/&lt;hash&gt;</code></p>
-<h3 id='url-parameters-45'>URL Parameters</h3>
+<h3 id='url-parameters-46'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11324,9 +11482,9 @@ Page on bithomp with the same decode function, but client-side:
 <a href="https://bithomp.com/submit/">
   https://bithomp.com/submit/
 </a>.</p>
-<h3 id='http-request-80'>HTTP Request</h3>
+<h3 id='http-request-81'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/transaction/decode/&lt;blob&gt;</code></p>
-<h3 id='url-parameters-46'>URL Parameters</h3>
+<h3 id='url-parameters-47'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11389,7 +11547,7 @@ Page where it used on bithomp:
 <a href="https://bithomp.com/services/send">
   https://bithomp.com/services/send
 </a>.</p>
-<h3 id='http-request-81'>HTTP Request</h3>
+<h3 id='http-request-82'>HTTP Request</h3>
 <p><code>POST https://bithomp.com/api/v2/transaction/submit</code></p>
 <h3 id='post-parameters'>POST Parameters</h3>
 <table><thead>
@@ -11407,7 +11565,60 @@ Page where it used on bithomp:
 <td>A blob of signed transaction to submit</td>
 </tr>
 </tbody></table>
-<h1 id='transactions'>Transactions</h1><h2 id='transactions-by-address'>Transactions by address</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/transactions/rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv?limit=1"</span>
+<h1 id='transactions'>Transactions</h1><h2 id='transactions-chart'>Transactions Chart</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/transactions/chart?period=week&amp;convertCurrencies=usd"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
+</code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">getChart</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">chart</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">bithompRequest</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://bithomp.com/api/v2/transactions/chart?period=week&amp;convertCurrencies=usd</span><span class="dl">"</span><span class="p">,</span> <span class="nx">getChart</span><span class="p">);</span>
+</code></pre></div><div class="highlight"><pre class="highlight php tab-php"><code><span class="nv">$data</span> <span class="o">=</span> <span class="nf">curl_bithomp</span><span class="p">(</span><span class="s2">"https://bithomp.com/api/v2/transactions/chart?period=week&amp;convertCurrencies=usd"</span><span class="p">);</span>
+<span class="k">print</span> <span class="nv">$data</span><span class="p">;</span>
+</code></pre></div>
+<blockquote>
+<p>Selected fields from a daily chart point:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"week"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"convertCurrencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"usd"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"chart"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1795564799</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"directTransfers"</span><span class="p">:</span><span class="w"> </span><span class="mi">361831</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"directTransfersAmount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1065075172792576"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"directTransfersInFiats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"990900947.1046"</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"swapTransfers"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"swapTransfersAmount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"swapTransfersInFiats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"usd"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"swapSelf"</span><span class="p">:</span><span class="w"> </span><span class="mi">73999</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"swapSelfAmount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8174408418101"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"swapSelfInFiats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7589856.6856"</span><span class="w"> </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Returns daily network-wide transaction statistics, including transaction types and results, unique address counts, sent amounts, fees, and the <a href="#transfer-and-swap-breakdown">transfer and swap breakdown</a> when available. Each point&#39;s <code>time</code> is the Unix timestamp in seconds at the end of the daily interval.</p>
+<h3 id='http-request-83'>HTTP Request</h3>
+<p><code>GET https://bithomp.com/api/v2/transactions/chart</code></p>
+<h3 id='query-parameters-57'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>period</td>
+<td><code>month</code></td>
+<td>Chart range. Supported values are <code>week</code>, <code>month</code>, <code>year</code>, and <code>all</code>.</td>
+</tr>
+<tr>
+<td>convertCurrencies</td>
+<td>null</td>
+<td>Fiat currency code for converted amounts, for example <code>usd</code> or <code>eur</code>.</td>
+</tr>
+</tbody></table>
+<h2 id='transactions-by-address'>Transactions by address</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/transactions/rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv?limit=1"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">printData</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">json</span><span class="p">,</span> <span class="kc">undefined</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
@@ -11478,9 +11689,9 @@ Page on bithomp that displays it:
   https://bithomp.com/account/rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv
 </a>.
 Add <code>?lang=&lt;language&gt;</code> (for example <code>?lang=zh</code>) to force the language and <code>?fiat=&lt;code&gt;</code> (for example <code>?fiat=cad</code>) to force fiat, without changing saved user preferences.</p>
-<h3 id='http-request-82'>HTTP Request</h3>
+<h3 id='http-request-84'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/transactions/&lt;address&gt;</code></p>
-<h3 id='url-parameters-47'>URL Parameters</h3>
+<h3 id='url-parameters-48'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11492,7 +11703,7 @@ Add <code>?lang=&lt;language&gt;</code> (for example <code>?lang=zh</code>) to f
 <td>The address to get transactions for</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-56'>Query Parameters</h3>
+<h3 id='query-parameters-58'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11682,9 +11893,9 @@ Add <code>?lang=&lt;language&gt;</code> (for example <code>?lang=zh</code>) to f
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales">https://bithomp.com/en/whales</a>.</p>
-<h3 id='http-request-83'>HTTP Request</h3>
+<h3 id='http-request-85'>HTTP Request</h3>
 <p><code>GET http://bithomp.com/api/v2/transactions/whale</code></p>
-<h3 id='query-parameters-57'>Query Parameters</h3>
+<h3 id='query-parameters-59'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11744,9 +11955,9 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales/receivers">https://bithomp.com/en/whales/receivers</a>.</p>
-<h3 id='http-request-84'>HTTP Request</h3>
+<h3 id='http-request-86'>HTTP Request</h3>
 <p><code>GET http://bithomp.com/api/v2/transactions/whale/receivers</code></p>
-<h3 id='query-parameters-58'>Query Parameters</h3>
+<h3 id='query-parameters-60'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11806,9 +12017,9 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales/senders">https://bithomp.com/en/whales/senders</a>.</p>
-<h3 id='http-request-85'>HTTP Request</h3>
+<h3 id='http-request-87'>HTTP Request</h3>
 <p><code>GET http://bithomp.com/api/v2/transactions/whale/senders</code></p>
-<h3 id='query-parameters-59'>Query Parameters</h3>
+<h3 id='query-parameters-61'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11869,9 +12080,9 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales/submitters">https://bithomp.com/en/whales/submitters</a>.</p>
-<h3 id='http-request-86'>HTTP Request</h3>
+<h3 id='http-request-88'>HTTP Request</h3>
 <p><code>GET http://bithomp.com/api/v2/transactions/whale/submitters</code></p>
-<h3 id='query-parameters-60'>Query Parameters</h3>
+<h3 id='query-parameters-62'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -11940,9 +12151,9 @@ Page where it used on bithomp:
 
 <p><br>Page where it used on bithomp:
 <a href="https://bithomp.com/en/distribution">https://bithomp.com/en/distribution</a>.</p>
-<h3 id='http-request-87'>HTTP Request</h3>
+<h3 id='http-request-89'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/addresses/richlist</code></p>
-<h3 id='query-parameters-61'>Query Parameters</h3>
+<h3 id='query-parameters-63'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12028,9 +12239,9 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/object/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8" style="word-break:break-word;">https://bithomp.com/en/object/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8</a>.</p>
-<h3 id='http-request-88'>HTTP Request</h3>
+<h3 id='http-request-90'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/ledgerEntry/&lt;index&gt;</code></p>
-<h3 id='url-parameters-48'>URL Parameters</h3>
+<h3 id='url-parameters-49'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12042,7 +12253,7 @@ Page where it used on bithomp:
 <td>The index of the ledger entry to retrieve</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-62'>Query Parameters</h3>
+<h3 id='query-parameters-64'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12106,7 +12317,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/activations">https://bithomp.com/activations</a>.</p>
-<h3 id='http-request-89'>HTTP Request</h3>
+<h3 id='http-request-91'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/account-chart</code></p>
 <h3 id='response-format-10'>Response Format</h3>
 <table><thead>
@@ -12170,7 +12381,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/genesis">https://bithomp.com/genesis</a>.</p>
-<h3 id='http-request-90'>HTTP Request</h3>
+<h3 id='http-request-92'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/genesis</code></p>
 <h3 id='response-format-11'>Response Format</h3>
 <table><thead>
@@ -12288,7 +12499,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/alerts">https://bithomp.com/alerts</a>.</p>
-<h3 id='http-request-91'>HTTP Request</h3>
+<h3 id='http-request-93'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/price/xrp/alerts</code></p>
 <h3 id='response-format-12'>Response Format</h3>
 <table><thead>
