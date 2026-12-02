@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 2nd of December 2026
+
+- Documented `limit` for <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a>. Use `limit=5` without `escrow` to retrieve the five highest native balances.
+
 ### 1st of December 2026
 
 - Documented `kyc=true` for <a href="#token-search-v3">**Token Search (v3)**</a>, <a href="#token-search">**Token Search**</a>, <a href="#list-of-tokens">**List of Tokens**</a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept">**accepted-token routes**</a>.
@@ -9709,11 +9713,14 @@ This endpoint returns the Distribution of XRP/XAH addresses (TOP Holders / Rich 
 
 `GET https://bithomp.com/api/v2/addresses/richlist`
 
+For the five highest native balances excluding escrow, use `GET https://bithomp.com/api/v2/addresses/richlist?limit=5`. The `addresses` array contains the ranked accounts and their `balance` in drops. The network-wide `summary` is still included.
+
 ### Query Parameters
 
 Parameter | Default | Description
 --------- | ------- | -----------
 escrow | null | If set to `short`, results will include also escrow balances that will likely be received from escrows by this account (this account = destination), if set to `locked` - will include also locked balances that are held in escrows created by this account (this account = source). If not specified, only the actual balance will be returned.
+limit | 100 | Maximum number of addresses to return. Omit this parameter when using `escrow=short`.
 
 
 # Ledger entry
