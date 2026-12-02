@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#2nd-of-december-2026" class="toc-h2 toc-link" data-title="2nd of December 2026">2nd of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#1st-of-december-2026" class="toc-h2 toc-link" data-title="1st of December 2026">1st of December 2026</a>
                   </li>
                   <li>
@@ -1018,7 +1021,11 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='1st-of-december-2026'>1st of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='2nd-of-december-2026'>2nd of December 2026</h3>
+<ul>
+<li>Documented <code>limit</code> for <a href="#xrp-xah-distribution"><strong>XRP/XAH distribution</strong></a>. Use <code>limit=5</code> without <code>escrow</code> to retrieve the five highest native balances.</li>
+</ul>
+<h3 id='1st-of-december-2026'>1st of December 2026</h3>
 <ul>
 <li>Documented <code>kyc=true</code> for <a href="#token-search-v3"><strong>Token Search (v3)</strong></a>, <a href="#token-search"><strong>Token Search</strong></a>, <a href="#list-of-tokens"><strong>List of Tokens</strong></a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept"><strong>accepted-token routes</strong></a>.</li>
 <li>Updated <a href="#nft-minters"><strong>NFT Minters</strong></a> with the minimal <code>list=minted&amp;summary=false</code> response, cache duration, and <code>updatedAt</code>.</li>
@@ -12153,6 +12160,7 @@ Page where it used on bithomp:
 <a href="https://bithomp.com/en/distribution">https://bithomp.com/en/distribution</a>.</p>
 <h3 id='http-request-89'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/addresses/richlist</code></p>
+<p>For the five highest native balances excluding escrow, use <code>GET https://bithomp.com/api/v2/addresses/richlist?limit=5</code>. The <code>addresses</code> array contains the ranked accounts and their <code>balance</code> in drops. The network-wide <code>summary</code> is still included.</p>
 <h3 id='query-parameters-63'>Query Parameters</h3>
 <table><thead>
 <tr>
@@ -12165,6 +12173,11 @@ Page where it used on bithomp:
 <td>escrow</td>
 <td>null</td>
 <td>If set to <code>short</code>, results will include also escrow balances that will likely be received from escrows by this account (this account = destination), if set to <code>locked</code> - will include also locked balances that are held in escrows created by this account (this account = source). If not specified, only the actual balance will be returned.</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>100</td>
+<td>Maximum number of addresses to return. Omit this parameter when using <code>escrow=short</code>.</td>
 </tr>
 </tbody></table>
 <h1 id='ledger-entry'>Ledger entry</h1><h2 id='ledger-entry-by-index'>Ledger entry by index</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/ledgerEntry/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8"</span>
