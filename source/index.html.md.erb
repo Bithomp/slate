@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 3rd of December 2026
+
+- Documented the `limit=5` example for <a href="#top-transactions-24h">**Top transactions (24h)**</a>, used by the homepage Top Transfers widget.
+
 ### 2nd of December 2026
 
 - Documented `limit` for <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a>. Use `limit=5` without `escrow` to retrieve the five highest native balances.
@@ -9459,7 +9463,9 @@ Page where it used on bithomp:
 
 ### HTTP Request
 
-`GET http://bithomp.com/api/v2/transactions/whale`
+`GET https://bithomp.com/api/v2/transactions/whale`
+
+Use `GET https://bithomp.com/api/v2/transactions/whale?limit=5` for the first five entries in the ranked 24-hour list, as shown in the homepage Top Transfers widget.
 
 ### Query Parameters
 
