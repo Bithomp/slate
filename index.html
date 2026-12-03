@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#3rd-of-december-2026" class="toc-h2 toc-link" data-title="3rd of December 2026">3rd of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#2nd-of-december-2026" class="toc-h2 toc-link" data-title="2nd of December 2026">2nd of December 2026</a>
                   </li>
                   <li>
@@ -1021,7 +1024,11 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='2nd-of-december-2026'>2nd of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='3rd-of-december-2026'>3rd of December 2026</h3>
+<ul>
+<li>Documented the <code>limit=5</code> example for <a href="#top-transactions-24h"><strong>Top transactions (24h)</strong></a>, used by the homepage Top Transfers widget.</li>
+</ul>
+<h3 id='2nd-of-december-2026'>2nd of December 2026</h3>
 <ul>
 <li>Documented <code>limit</code> for <a href="#xrp-xah-distribution"><strong>XRP/XAH distribution</strong></a>. Use <code>limit=5</code> without <code>escrow</code> to retrieve the five highest native balances.</li>
 </ul>
@@ -11901,7 +11908,8 @@ Add <code>?lang=&lt;language&gt;</code> (for example <code>?lang=zh</code>) to f
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales">https://bithomp.com/en/whales</a>.</p>
 <h3 id='http-request-85'>HTTP Request</h3>
-<p><code>GET http://bithomp.com/api/v2/transactions/whale</code></p>
+<p><code>GET https://bithomp.com/api/v2/transactions/whale</code></p>
+<p>Use <code>GET https://bithomp.com/api/v2/transactions/whale?limit=5</code> for the first five entries in the ranked 24-hour list, as shown in the homepage Top Transfers widget.</p>
 <h3 id='query-parameters-59'>Query Parameters</h3>
 <table><thead>
 <tr>
