@@ -91,6 +91,7 @@ Direct access to fast [resized and cached] images and videos:
 ### 4th of December 2026
 
 - Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
+- Documented the minimal <a href="#nft-2">**URI Token preview request**</a> used in Xahau Box details.
 
 ### 3rd of December 2026
 
@@ -3691,6 +3692,8 @@ offersHistory | false | (Only available on paid API plans) If set to true, each 
 convertCurrencies | null | (Only available on paid API plans) the list of currencies to convert amount to, splitted by comma, for example `xrp,usd` (40 fiat currencies available), the for `history` response  will have an array `amountInConvertCurrencies`
 collectionDetails | false | (Only available on paid API plans) If set to true, each nft will include `collectionDetails` with the collection details. if parameter `assets` is set as `true`, you will also get assets in the `collectionDetails`.
 remarks | false | Xahau only. If set to true, the result includes the URI Token `remarks` array when available. Only supported for a single token request.
+
+For a URI Token preview, request `GET https://xahauexplorer.com/api/v2/nft/<uritokenID>?uri=true&metadata=true&remarks=true`. Use the matching `uritokenID` in the response to identify the token. The preview can use the token URI, metadata, or image remarks when available. XahauExplorer uses this request when a visitor opens a Box containing a URI Token.
 
 ### Remarks Fields
 
