@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 4th of December 2026
+
+- Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
+
 ### 3rd of December 2026
 
 - Documented the `limit=5` example for <a href="#top-transactions-24h">**Top transactions (24h)**</a>, used by the homepage Top Transfers widget.
@@ -5552,6 +5556,8 @@ inception | false | if set to true, the result will include: `genesis`, `initial
 ledgerInfo | false | if set to true, the result will include `ledgerInfo` object. (Note: A fee to use this parameter might be introduced in the feature)
 ledgerTimestamp | null | ISO timestamp or unix timestamp (if set the request will return `ledgerInfo` data for that timestamp)
 obligations | false | Available only on paid API plans. if set to true, the result will include `obligations` object with `holders`, `tokens`, `trustlines` counts. (Not available historically with `ledgerTimestamp`)
+
+For a valid address without a ledger account at the requested ledger, `ledgerInfo.activated` is `false` and `ledgerInfo.balance` can be omitted. For an active account, `ledgerInfo.balance` is the native balance in drops as a string. A missing `ledgerInfo` or a lookup error does not establish that the account is inactive.
 
 <aside class="notice">
 Exclude unnecessary parameters to make your request faster.
