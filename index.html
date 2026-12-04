@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#4th-of-december-2026" class="toc-h2 toc-link" data-title="4th of December 2026">4th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#3rd-of-december-2026" class="toc-h2 toc-link" data-title="3rd of December 2026">3rd of December 2026</a>
                   </li>
                   <li>
@@ -1024,7 +1027,12 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='3rd-of-december-2026'>3rd of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='4th-of-december-2026'>4th of December 2026</h3>
+
+<ul>
+<li>Clarified how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> reports account activation, native balance and lookup errors.</li>
+</ul>
+<h3 id='3rd-of-december-2026'>3rd of December 2026</h3>
 <ul>
 <li>Documented the <code>limit=5</code> example for <a href="#top-transactions-24h"><strong>Top transactions (24h)</strong></a>, used by the homepage Top Transfers widget.</li>
 </ul>
@@ -7625,6 +7633,8 @@ Before downloading the whole list again you can check if it was updated here: <a
 <td>Available only on paid API plans. if set to true, the result will include <code>obligations</code> object with <code>holders</code>, <code>tokens</code>, <code>trustlines</code> counts. (Not available historically with <code>ledgerTimestamp</code>)</td>
 </tr>
 </tbody></table>
+
+<p>For a valid address without a ledger account at the requested ledger, <code>ledgerInfo.activated</code> is <code>false</code> and <code>ledgerInfo.balance</code> can be omitted. For an active account, <code>ledgerInfo.balance</code> is the native balance in drops as a string. A missing <code>ledgerInfo</code> or a lookup error does not establish that the account is inactive.</p>
 
 <aside class="notice">
 Exclude unnecessary parameters to make your request faster.
