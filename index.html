@@ -1030,6 +1030,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='4th-of-december-2026'>4th of December 2026</h3>
 
 <ul>
+<li>Documented moderation fields in <a href="#nft"><strong>NFT</strong></a>, <a href="#nft-offer"><strong>NFT Offer</strong></a>, <a href="#nfts"><strong>NFTs</strong></a>, and <a href="#nft-offers"><strong>NFT Offers</strong></a> responses.</li>
 <li>Clarified how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> reports account activation, native balance and lookup errors.</li>
 <li>Documented the minimal <a href="#nft-2"><strong>URI Token preview request</strong></a> used in Xahau Box details.</li>
 </ul>
@@ -2981,6 +2982,8 @@ The URLs returned in `assets` are hosted by the Bithomp CDN and are not unlimite
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves information for a requested NFT.</p>
+
+<p>An NFT can include a <code>moderation</code> object independently of the media and metadata options. Bithomp hides the media when <code>moderation.media.status</code> is <code>hidden</code>. <code>moderation.media.reason</code> can explain why, for example <code>rights_holder_complaint</code> or <code>stolen</code>. <code>moderation.blacklisted</code> is <code>true</code> for a blocklisted NFT. Check both fields when deciding whether to show media or allow trading actions.</p>
 <h3 id='http-request-10'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/nft/&lt;nftID&gt;</code></p>
 <h3 id='url-parameters-8'>URL Parameters</h3>
@@ -3189,7 +3192,9 @@ If you need the freshest ledger state (for example, right after a transaction), 
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
-<p>This endpoint retrieves NFT Sales Volumes for specified parameters</p>
+<p>This endpoint retrieves information for a requested NFT offer.</p>
+
+<p>The embedded <code>nftoken</code> object can include the <a href="#nft">NFT moderation fields</a> in <code>nftoken.moderation</code>. Clients can check those fields before displaying an accept action.</p>
 <h3 id='http-request-11'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/nft-offer/&lt;nftOfferID&gt;</code></p>
 <h3 id='url-parameters-9'>URL Parameters</h3>
@@ -3404,6 +3409,8 @@ If you need the freshest ledger state (for example, right after a transaction), 
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a List of NFTs for specified parameters</p>
+
+<p>Each NFT can include the same <a href="#nft">moderation fields</a> as the single NFT response.</p>
 <h3 id='http-request-13'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/nfts</code></p>
 <h3 id='query-parameters-12'>Query Parameters</h3>
@@ -3691,6 +3698,8 @@ If you need the freshest ledger state (for example, right after a transaction), 
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves NFT Offers created by an <code>address</code> or NFT Offers for all NFTs owned by that <code>address</code>.</p>
+
+<p>With <code>nftoken=true</code>, the embedded NFT can include the <a href="#nft">NFT moderation fields</a> in <code>nftoken.moderation</code>.</p>
 <h3 id='http-request-14'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/nft-offers/&lt;address&gt;</code></p>
 <h3 id='url-parameters-10'>URL Parameters</h3>
