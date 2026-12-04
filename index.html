@@ -1031,6 +1031,7 @@
 
 <ul>
 <li>Clarified how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> reports account activation, native balance and lookup errors.</li>
+<li>Documented the minimal <a href="#nft-2"><strong>URI Token preview request</strong></a> used in Xahau Box details.</li>
 </ul>
 <h3 id='3rd-of-december-2026'>3rd of December 2026</h3>
 <ul>
@@ -5243,6 +5244,7 @@ If you need the freshest ledger state (for example, right after a transaction), 
 <td>Xahau only. If set to true, the result includes the URI Token <code>remarks</code> array when available. Only supported for a single token request.</td>
 </tr>
 </tbody></table>
+<p>For a URI Token preview, request <code>GET https://xahauexplorer.com/api/v2/nft/&lt;uritokenID&gt;?uri=true&amp;metadata=true&amp;remarks=true</code>. Use the matching <code>uritokenID</code> in the response to identify the token. The preview can use the token URI, metadata, or image remarks when available. XahauExplorer uses this request when a visitor opens a Box containing a URI Token.</p>
 <h3 id='remarks-fields'>Remarks Fields</h3>
 <table><thead>
 <tr>
