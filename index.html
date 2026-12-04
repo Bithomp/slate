@@ -1030,6 +1030,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='4th-of-december-2026'>4th of December 2026</h3>
 
 <ul>
+<li>Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.</li>
 <li>Documented moderation fields in <a href="#nft"><strong>NFT</strong></a>, <a href="#nft-offer"><strong>NFT Offer</strong></a>, <a href="#nfts"><strong>NFTs</strong></a>, and <a href="#nft-offers"><strong>NFT Offers</strong></a> responses.</li>
 <li>Clarified how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> reports account activation, native balance and lookup errors.</li>
 <li>Documented the minimal <a href="#nft-2"><strong>URI Token preview request</strong></a> used in Xahau Box details.</li>
@@ -6644,12 +6645,12 @@ Before downloading the whole list again you can check if it was updated here: <a
 
 <p>Use <code>previousPeriod=rolling</code> to compare against the immediately preceding rolling period (previous 24h, 7 days, or 30 days).</p>
 
-<p>Use <code>previousPeriod=calendar-1</code> to compare against the previous full calendar period:</p>
+<p>Use <code>previousPeriod=calendar</code> for the latest stored calendar summary or <code>previousPeriod=calendar-1</code> for the second most recent stored calendar summary. The selected <code>period</code> determines the summary granularity.</p>
 
 <ul>
-<li><code>period=day</code> - last 24 hours vs previous full calendar day.</li>
-<li><code>period=week</code> - last 7 days vs previous full calendar week.</li>
-<li><code>period=month</code> - last month vs previous full calendar month.</li>
+<li><code>period=day</code> uses daily calendar summaries.</li>
+<li><code>period=week</code> uses weekly calendar summaries.</li>
+<li><code>period=month</code> uses monthly calendar summaries.</li>
 </ul>
 <h3 id='http-request-36'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/dapps</code></p>
@@ -6676,7 +6677,7 @@ Before downloading the whole list again you can check if it was updated here: <a
 <tr>
 <td>previousPeriod</td>
 <td>null</td>
-<td>Includes comparison data for the previous period. Supported modes: <code>rolling</code>, <code>calendar</code>, <code>calendar-1</code>. Use <code>rolling</code> for the previous rolling period. Use <code>calendar-1</code> to compare <code>day</code> as last 24 hours vs previous full calendar day, <code>week</code> as last 7 days vs previous full calendar week, and <code>month</code> as last month vs previous full calendar month.</td>
+<td>Includes comparison data for the previous period. Supported modes: <code>rolling</code>, <code>calendar</code>, <code>calendar-1</code>. Use <code>rolling</code> for the previous rolling period. Use <code>calendar-1</code> to compare with the second most recent stored calendar summary for the requested period.</td>
 </tr>
 <tr>
 <td>convertCurrencies</td>
@@ -6920,6 +6921,10 @@ Before downloading the whole list again you can check if it was updated here: <a
 <p>This endpoint returns statistics for one DApp identified by its XRP Ledger source tag. <strong>Available for the Standard plan and higher.</strong></p>
 
 <p>Unlike the <a href="#dapps">DApps</a> response, the current period fields are returned at the top level. When comparison data is requested, <code>previousPeriod</code> contains the previous period statistics, while <code>period</code> and <code>previousPeriodMode</code> remain at the top level.</p>
+
+<p>To match the comparison in the <a href="#dapps">DApps list</a>, use the same <code>period</code> (<code>day</code>, <code>week</code>, or <code>month</code>) and pass <code>previousPeriod=true&amp;previousPeriodMode=calendar-1</code>. The current snapshot is identified by <code>updatedAt</code> and the comparison snapshot by <code>previousPeriod.updatedAt</code>.</p>
+
+<p>For a weekly comparison, request <code>GET https://bithomp.com/api/v2/dapp/2606210014?period=week&amp;previousPeriod=true&amp;previousPeriodMode=calendar-1</code>.</p>
 
 <p>Set <code>dappDetails=true</code> to include the DApp metadata in <code>dappDetails</code>. When <code>convertCurrencies</code> is set, fiat equivalents are included in <code>totalSentInFiats</code> and <code>totalFeesInFiats</code> for the current and previous periods.</p>
 <h3 id='http-request-37'>HTTP Request</h3>
