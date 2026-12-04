@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 4th of December 2026
 
+- Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.
 - Documented moderation fields in <a href="#nft">**NFT**</a>, <a href="#nft-offer">**NFT Offer**</a>, <a href="#nfts">**NFTs**</a>, and <a href="#nft-offers">**NFT Offers**</a> responses.
 - Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
 - Documented the minimal <a href="#nft-2">**URI Token preview request**</a> used in Xahau Box details.
@@ -4864,11 +4865,11 @@ When `previousPeriod` is included in the response, it contains the same dapps da
 
 Use `previousPeriod=rolling` to compare against the immediately preceding rolling period (previous 24h, 7 days, or 30 days).
 
-Use `previousPeriod=calendar-1` to compare against the previous full calendar period:
+Use `previousPeriod=calendar` for the latest stored calendar summary or `previousPeriod=calendar-1` for the second most recent stored calendar summary. The selected `period` determines the summary granularity.
 
-- `period=day` - last 24 hours vs previous full calendar day.
-- `period=week` - last 7 days vs previous full calendar week.
-- `period=month` - last month vs previous full calendar month.
+- `period=day` uses daily calendar summaries.
+- `period=week` uses weekly calendar summaries.
+- `period=month` uses monthly calendar summaries.
 
 ### HTTP Request
 
@@ -4884,7 +4885,7 @@ Examples:
 Parameter | Default | Description
 --------- | ------- | -----------
 period | `day` | The time period for the statistics. Options: `day` (last 24 hours), `week` (last 7 days), `month` (last 30 days or calendar month).
-previousPeriod | null | Includes comparison data for the previous period. Supported modes: `rolling`, `calendar`, `calendar-1`. Use `rolling` for the previous rolling period. Use `calendar-1` to compare `day` as last 24 hours vs previous full calendar day, `week` as last 7 days vs previous full calendar week, and `month` as last month vs previous full calendar month.
+previousPeriod | null | Includes comparison data for the previous period. Supported modes: `rolling`, `calendar`, `calendar-1`. Use `rolling` for the previous rolling period. Use `calendar-1` to compare with the second most recent stored calendar summary for the requested period.
 convertCurrencies | null | A currency code (e.g. `usd`, `eur`) to include fiat equivalents for `totalSent` and `totalFees` amounts in the response.
 order | null | Sort the returned dapps. Options: `performingAddressHigh`, `volumeHigh`, `interactingAddressHigh`, `transactionsHigh`, `successRateHigh`.
 limit | null | The maximum number of dapps to return. By default, all dapps are returned.
@@ -5082,6 +5083,10 @@ print $data;
 This endpoint returns statistics for one DApp identified by its XRP Ledger source tag. **Available for the Standard plan and higher.**
 
 Unlike the <a href="#dapps">DApps</a> response, the current period fields are returned at the top level. When comparison data is requested, `previousPeriod` contains the previous period statistics, while `period` and `previousPeriodMode` remain at the top level.
+
+To match the comparison in the <a href="#dapps">DApps list</a>, use the same `period` (`day`, `week`, or `month`) and pass `previousPeriod=true&previousPeriodMode=calendar-1`. The current snapshot is identified by `updatedAt` and the comparison snapshot by `previousPeriod.updatedAt`.
+
+For a weekly comparison, request `GET https://bithomp.com/api/v2/dapp/2606210014?period=week&previousPeriod=true&previousPeriodMode=calendar-1`.
 
 Set `dappDetails=true` to include the DApp metadata in `dappDetails`. When `convertCurrencies` is set, fiat equivalents are included in `totalSentInFiats` and `totalFeesInFiats` for the current and previous periods.
 
