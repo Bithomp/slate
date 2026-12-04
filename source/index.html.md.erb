@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 4th of December 2026
 
+- Documented moderation fields in <a href="#nft">**NFT**</a>, <a href="#nft-offer">**NFT Offer**</a>, <a href="#nfts">**NFTs**</a>, and <a href="#nft-offers">**NFT Offers**</a> responses.
 - Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
 - Documented the minimal <a href="#nft-2">**URI Token preview request**</a> used in Xahau Box details.
 
@@ -1859,6 +1860,8 @@ print $data;
 
 This endpoint retrieves information for a requested NFT.
 
+An NFT can include a `moderation` object independently of the media and metadata options. Bithomp hides the media when `moderation.media.status` is `hidden`. `moderation.media.reason` can explain why, for example `rights_holder_complaint` or `stolen`. `moderation.blacklisted` is `true` for a blocklisted NFT. Check both fields when deciding whether to show media or allow trading actions.
+
 ### HTTP Request
 
 `GET https://bithomp.com/api/v2/nft/<nftID>`
@@ -2030,7 +2033,9 @@ print $data;
 }
 ```
 
-This endpoint retrieves NFT Sales Volumes for specified parameters
+This endpoint retrieves information for a requested NFT offer.
+
+The embedded `nftoken` object can include the <a href="#nft">NFT moderation fields</a> in `nftoken.moderation`. Clients can check those fields before displaying an accept action.
 
 ### HTTP Request
 
@@ -2225,6 +2230,8 @@ print $data;
 
 This endpoint retrieves a List of NFTs for specified parameters
 
+Each NFT can include the same <a href="#nft">moderation fields</a> as the single NFT response.
+
 ### HTTP Request
 
 `GET https://bithomp.com/api/v2/nfts`
@@ -2405,6 +2412,8 @@ print $data;
 ```
 
 This endpoint retrieves NFT Offers created by an `address` or NFT Offers for all NFTs owned by that `address`.
+
+With `nftoken=true`, the embedded NFT can include the <a href="#nft">NFT moderation fields</a> in `nftoken.moderation`.
 
 ### HTTP Request
 
