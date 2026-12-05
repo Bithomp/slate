@@ -94,7 +94,6 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 4th of December 2026
 
-- Clarified how the wallet lookup uses the existing <a href="#top-transactions-24h">**Top transactions (24h)**</a> response for recent examples.
 - Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.
 - Documented moderation fields in <a href="#nft">**NFT**</a>, <a href="#nft-offer">**NFT Offer**</a>, <a href="#nfts">**NFTs**</a>, and <a href="#nft-offers">**NFT Offers**</a> responses.
 - Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
@@ -102,7 +101,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 3rd of December 2026
 
-- Documented the `limit=5` example for <a href="#top-transactions-24h">**Top transactions (24h)**</a>, used by the homepage Top Transfers widget.
+- Documented how the homepage Top Transfers widget uses <a href="#top-transactions-24h">**Top transactions (24h)**</a> to show the five largest transfers in the past 24 hours.
 
 ### 2nd of December 2026
 
@@ -9494,7 +9493,7 @@ Page where it used on bithomp:
 
 `GET https://bithomp.com/api/v2/transactions/whale`
 
-Use `GET https://bithomp.com/api/v2/transactions/whale?limit=5` for the first five entries in the ranked 24-hour list, as shown in the homepage Top Transfers widget. The wallet lookup uses the same ranked response on the current ledger and can choose the latest `Payment` from those entries using the Unix `timestamp` (seconds) and its `hash`. The result is ranked by transfer size, not sorted by timestamp.
+The Top Transfers widget on the Bithomp homepage uses `GET https://bithomp.com/api/v2/transactions/whale?limit=5` to show the five largest transfers in the past 24 hours.
 
 ### Query Parameters
 
