@@ -1054,7 +1054,7 @@
 </ul>
 <h3 id='1st-of-december-2026'>1st of December 2026</h3>
 <ul>
-<li>Documented <code>kyc=true</code> for <a href="#token-search-v3"><strong>Token Search (v3)</strong></a>, <a href="#token-search"><strong>Token Search</strong></a>, <a href="#list-of-tokens"><strong>List of Tokens</strong></a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept"><strong>accepted-token routes</strong></a>.</li>
+<li>Documented <code>kyc=true</code> for <a href="#token-search-v3"><strong>Token Search (v3)</strong></a>, <a href="#token-search"><strong>Token Search</strong></a>, <a href="#list-of-tokens"><strong>List of Tokens</strong></a>, and <a href="#get-the-list-of-tokens-that-address-can-accept"><strong>Accepted Tokens</strong></a>.</li>
 <li>Updated <a href="#nft-minters"><strong>NFT Minters</strong></a> with the minimal <code>list=minted&amp;summary=false</code> response, cache duration, and <code>updatedAt</code>.</li>
 <li>Documented the <a href="#transfer-and-swap-breakdown"><strong>transfer and swap breakdown</strong></a> for <a href="#dapps"><strong>DApps</strong></a>, <a href="#dapp"><strong>DApp</strong></a>, <a href="#dapp-chart"><strong>DApp Chart</strong></a>, and <a href="#transactions-chart"><strong>Transactions Chart</strong></a>.</li>
 <li>Documented <code>kyc</code>, <code>popular</code>, category filters, and <code>order=tvlHigh</code> for the <a href="#amms"><strong>AMM list</strong></a> and <a href="#get-amm-pool-data-by-asset-pair"><strong>AMM asset-pair search</strong></a>. Use <code>withoutNative=true</code> on the AMM list to exclude native-currency pools.</li>
@@ -8262,12 +8262,7 @@ It is similar to <code>/v2/address/&lt;address&gt;</code>, but <code>/v2/address
 </span></code></pre></div>
 <p>This endpoint retrieves a list of tokens that the address can accept (has trustlines for with limit over 0 and the user is authorised to hold, all the issued tokens by the address, native currency if no flag &quot;disallowXRP&quot;).</p>
 <h3 id='http-request-47'>HTTP Request</h3>
-<ul>
-<li><code>GET https://bithomp.com/api/v2/address/&lt;address&gt;/acceptedTokens</code></li>
-<li><code>GET https://bithomp.com/api/v2/trustlines/tokens/destinations/&lt;address&gt;</code></li>
-</ul>
-
-<p>Both routes return the accepted tokens for the destination address and use the same query parameters.</p>
+<p><code>GET https://bithomp.com/api/v2/address/&lt;address&gt;/acceptedTokens</code></p>
 <h3 id='url-parameters-22'>URL Parameters</h3>
 <table><thead>
 <tr>
