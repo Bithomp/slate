@@ -1030,6 +1030,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='4th-of-december-2026'>4th of December 2026</h3>
 
 <ul>
+<li>Clarified how the wallet lookup uses the existing <a href="#top-transactions-24h"><strong>Top transactions (24h)</strong></a> response for recent examples.</li>
 <li>Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.</li>
 <li>Documented moderation fields in <a href="#nft"><strong>NFT</strong></a>, <a href="#nft-offer"><strong>NFT Offer</strong></a>, <a href="#nfts"><strong>NFTs</strong></a>, and <a href="#nft-offers"><strong>NFT Offers</strong></a> responses.</li>
 <li>Clarified how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> reports account activation, native balance and lookup errors.</li>
@@ -11935,7 +11936,7 @@ Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales">https://bithomp.com/en/whales</a>.</p>
 <h3 id='http-request-85'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/transactions/whale</code></p>
-<p>Use <code>GET https://bithomp.com/api/v2/transactions/whale?limit=5</code> for the first five entries in the ranked 24-hour list, as shown in the homepage Top Transfers widget.</p>
+<p>Use <code>GET https://bithomp.com/api/v2/transactions/whale?limit=5</code> for the first five entries in the ranked 24-hour list, as shown in the homepage Top Transfers widget. The wallet lookup uses the same ranked response on the current ledger and can choose the latest <code>Payment</code> from those entries using the Unix <code>timestamp</code> (seconds) and its <code>hash</code>. The result is ranked by transfer size, not sorted by timestamp.</p>
 <h3 id='query-parameters-59'>Query Parameters</h3>
 <table><thead>
 <tr>
