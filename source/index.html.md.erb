@@ -110,7 +110,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 1st of December 2026
 
-- Documented `kyc=true` for <a href="#token-search-v3">**Token Search (v3)**</a>, <a href="#token-search">**Token Search**</a>, <a href="#list-of-tokens">**List of Tokens**</a>, and both <a href="#get-the-list-of-tokens-that-address-can-accept">**accepted-token routes**</a>.
+- Documented `kyc=true` for <a href="#token-search-v3">**Token Search (v3)**</a>, <a href="#token-search">**Token Search**</a>, <a href="#list-of-tokens">**List of Tokens**</a>, and <a href="#get-the-list-of-tokens-that-address-can-accept">**Accepted Tokens**</a>.
 - Updated <a href="#nft-minters">**NFT Minters**</a> with the minimal `list=minted&summary=false` response, cache duration, and `updatedAt`.
 - Documented the <a href="#transfer-and-swap-breakdown">**transfer and swap breakdown**</a> for <a href="#dapps">**DApps**</a>, <a href="#dapp">**DApp**</a>, <a href="#dapp-chart">**DApp Chart**</a>, and <a href="#transactions-chart">**Transactions Chart**</a>.
 - Documented `kyc`, `popular`, category filters, and `order=tvlHigh` for the <a href="#amms">**AMM list**</a> and <a href="#get-amm-pool-data-by-asset-pair">**AMM asset-pair search**</a>. Use `withoutNative=true` on the AMM list to exclude native-currency pools.
@@ -6171,10 +6171,7 @@ print $acceptedTokens;
 This endpoint retrieves a list of tokens that the address can accept (has trustlines for with limit over 0 and the user is authorised to hold, all the issued tokens by the address, native currency if no flag "disallowXRP").
 
 ### HTTP Request
-- `GET https://bithomp.com/api/v2/address/<address>/acceptedTokens`
-- `GET https://bithomp.com/api/v2/trustlines/tokens/destinations/<address>`
-
-Both routes return the accepted tokens for the destination address and use the same query parameters.
+`GET https://bithomp.com/api/v2/address/<address>/acceptedTokens`
 
 ### URL Parameters
 Parameter | Description
