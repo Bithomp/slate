@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#5th-of-december-2026" class="toc-h2 toc-link" data-title="5th of December 2026">5th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#4th-of-december-2026" class="toc-h2 toc-link" data-title="4th of December 2026">4th of December 2026</a>
                   </li>
                   <li>
@@ -1027,7 +1030,12 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='4th-of-december-2026'>4th of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='5th-of-december-2026'>5th of December 2026</h3>
+
+<ul>
+<li>Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.</li>
+</ul>
+<h3 id='4th-of-december-2026'>4th of December 2026</h3>
 
 <ul>
 <li>Clarified how the wallet lookup uses the existing <a href="#top-transactions-24h"><strong>Top transactions (24h)</strong></a> response for recent examples.</li>
@@ -8461,6 +8469,8 @@ This request with ledger index could be extremely slow and in some cases return 
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a list of objects owned by an address, such as trustlines, escrows, offers, etc. (Only available on paid API plans).</p>
+
+<p>To check whether an account has already opted in to an MPT, use <code>GET https://bithomp.com/api/v2/objects/&lt;address&gt;?types=mptoken</code>. The API returns all matching objects in <code>objects</code> in one response. Look for an entry with <code>LedgerEntryType: MPToken</code>, the account in <code>Account</code>, and the matching <code>MPTokenIssuanceID</code>. The entry establishes that the account opted in. The separate <code>flags.authorized</code> field describes the issuer&rsquo;s authorization.</p>
 <h3 id='http-request-49'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/objects/&lt;address&gt;</code></p>
 <h3 id='url-parameters-24'>URL Parameters</h3>
@@ -11103,6 +11113,8 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves information for a specific Multi Purpose Token (MPT) on the Ledger.</p>
+
+<p>Use <code>issuer</code> to distinguish an issuer authorization from a holder opt-in. The response&rsquo;s <code>mptokenIssuanceID</code> can be matched against <code>MPTokenIssuanceID</code> on an <a href="#get-the-list-of-objects-owned-by-an-address">account&rsquo;s MPT object</a>.</p>
 <h3 id='http-request-76'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptoken/&lt;mptokenIssuanceID&gt;</code></p>
 <h3 id='url-parameters-42'>URL Parameters</h3>
