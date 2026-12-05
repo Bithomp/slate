@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 5th of December 2026
+
+- Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.
+
 ### 4th of December 2026
 
 - Clarified how the wallet lookup uses the existing <a href="#top-transactions-24h">**Top transactions (24h)**</a> response for recent examples.
@@ -6330,6 +6334,8 @@ print $ownedObjects;
 
 This endpoint retrieves a list of objects owned by an address, such as trustlines, escrows, offers, etc. (Only available on paid API plans).
 
+To check whether an account has already opted in to an MPT, use `GET https://bithomp.com/api/v2/objects/<address>?types=mptoken`. The API returns all matching objects in `objects` in one response. Look for an entry with `LedgerEntryType: MPToken`, the account in `Account`, and the matching `MPTokenIssuanceID`. The entry establishes that the account opted in. The separate `flags.authorized` field describes the issuer’s authorization.
+
 ### HTTP Request
 `GET https://bithomp.com/api/v2/objects/<address>`
 
@@ -8689,6 +8695,8 @@ print $data;
 ```
 
 This endpoint retrieves information for a specific Multi Purpose Token (MPT) on the Ledger.
+
+Use `issuer` to distinguish an issuer authorization from a holder opt-in. The response’s `mptokenIssuanceID` can be matched against `MPTokenIssuanceID` on an <a href="#get-the-list-of-objects-owned-by-an-address">account’s MPT object</a>.
 
 ### HTTP Request
 `GET https://bithomp.com/api/v2/mptoken/<mptokenIssuanceID>`
