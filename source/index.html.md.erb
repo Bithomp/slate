@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 8th of December 2026
+
+- Documented <a href="#ledger-by-close-time">**Ledger by close time**</a>, including how to look up a ledger by timestamp on XRPL and Xahau.
+
 ### 5th of December 2026
 
 - Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.
@@ -9756,6 +9760,65 @@ Parameter | Default | Description
 escrow | null | If set to `short`, results will include also escrow balances that will likely be received from escrows by this account (this account = destination), if set to `locked` - will include also locked balances that are held in escrows created by this account (this account = source). If not specified, only the actual balance will be returned.
 limit | 100 | Maximum number of addresses to return. Omit this parameter when using `escrow=short`.
 
+
+# Ledger
+
+## Ledger by close time
+
+```shell
+curl "https://bithomp.com/api/v2/ledger/1796624702?direction=lte" -H "x-bithomp-token: YOUR_API_KEY"
+```
+
+```javascript
+bithompRequest("https://bithomp.com/api/v2/ledger/1796624702?direction=lte", console.log);
+```
+
+```php
+$data = curl_bithomp("https://bithomp.com/api/v2/ledger/1796624702?direction=lte");
+print $data;
+```
+
+> Example response on XRPL Mainnet:
+
+```json
+{
+  "time": 1796624702,
+  "closeTime": 1796624701,
+  "ledgerIndex": 108820209
+}
+```
+
+Find a ledger by its close time on XRPL or Xahau. Use `direction=lte` for historical lookups that need a ledger at or before the requested time. Check the returned `closeTime` if the request falls outside the available ledger history.
+
+### HTTP Request
+
+`GET https://bithomp.com/api/v2/ledger/<time>`
+
+For Xahau Mainnet, use `https://xahauexplorer.com/api/v2/ledger/<time>`. Pass your API key in the `x-bithomp-token` header.
+
+### URL Parameters
+
+Parameter | Description
+--------- | -----------
+time | Unix timestamp in seconds (for example, `1796624702`) or a UTC date and time as ISO 8601 text (for example, `2026-12-07T06:25:02.000Z`).
+
+For the UTC text example, the URL-encoded path is `/api/v2/ledger/2026-12-07T06%3A25%3A02.000Z`.
+
+### Query Parameters
+
+Parameter | Default | Description
+--------- | ------- | -----------
+direction | `avg` | `avg` selects the closest close time. `lte` searches at or before the requested time. `gte` searches at or after it.
+
+### Response Fields
+
+Field | Type | Description
+----- | ---- | -----------
+time | Integer | Requested timestamp in Unix seconds.
+closeTime | Integer | Close time of the returned ledger in Unix seconds.
+ledgerIndex | Integer | Index of the returned ledger on the selected network.
+
+Lookup errors are returned as an `error` field, for example `{"error":"Invalid date"}` or `{"error":"Ledger not found"}`. The lookup can return HTTP 200 with an error body.
 
 # Ledger entry
 
