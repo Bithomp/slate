@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#8th-of-december-2026" class="toc-h2 toc-link" data-title="8th of December 2026">8th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#5th-of-december-2026" class="toc-h2 toc-link" data-title="5th of December 2026">5th of December 2026</a>
                   </li>
                   <li>
@@ -831,6 +834,14 @@
               </ul>
           </li>
           <li>
+            <a href="#ledger" class="toc-h1 toc-link" data-title="Ledger">Ledger</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#ledger-by-close-time" class="toc-h2 toc-link" data-title="Ledger by close time">Ledger by close time</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
             <a href="#ledger-entry" class="toc-h1 toc-link" data-title="Ledger entry">Ledger entry</a>
               <ul class="toc-list-h2">
                   <li>
@@ -1030,7 +1041,11 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='5th-of-december-2026'>5th of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='8th-of-december-2026'>8th of December 2026</h3>
+<ul>
+<li>Documented <a href="#ledger-by-close-time"><strong>Ledger by close time</strong></a>, including how to look up a ledger by timestamp on XRPL and Xahau.</li>
+</ul>
+<h3 id='5th-of-december-2026'>5th of December 2026</h3>
 
 <ul>
 <li>Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.</li>
@@ -12221,6 +12236,79 @@ Page where it used on bithomp:
 <td>Maximum number of addresses to return. Omit this parameter when using <code>escrow=short</code>.</td>
 </tr>
 </tbody></table>
+<h1 id='ledger'>Ledger</h1><h2 id='ledger-by-close-time'>Ledger by close time</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/ledger/1796624702?direction=lte"</span> <span class="nt">-H</span> <span class="s2">"x-bithomp-token: YOUR_API_KEY"</span>
+</code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="nx">bithompRequest</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://bithomp.com/api/v2/ledger/1796624702?direction=lte</span><span class="dl">"</span><span class="p">,</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">);</span>
+</code></pre></div><div class="highlight"><pre class="highlight php tab-php"><code><span class="nv">$data</span> <span class="o">=</span> <span class="nf">curl_bithomp</span><span class="p">(</span><span class="s2">"https://bithomp.com/api/v2/ledger/1796624702?direction=lte"</span><span class="p">);</span>
+<span class="k">print</span> <span class="nv">$data</span><span class="p">;</span>
+</code></pre></div>
+<blockquote>
+<p>Example response on XRPL Mainnet:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"time"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796624702</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"closeTime"</span><span class="p">:</span><span class="w"> </span><span class="mi">1796624701</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"ledgerIndex"</span><span class="p">:</span><span class="w"> </span><span class="mi">108820209</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Find a ledger by its close time on XRPL or Xahau. Use <code>direction=lte</code> for historical lookups that need a ledger at or before the requested time. Check the returned <code>closeTime</code> if the request falls outside the available ledger history.</p>
+<h3 id='ledger-by-close-time-http-request'>HTTP Request</h3>
+<p><code>GET https://bithomp.com/api/v2/ledger/&lt;time&gt;</code></p>
+
+<p>For Xahau Mainnet, use <code>https://xahauexplorer.com/api/v2/ledger/&lt;time&gt;</code>. Pass your API key in the <code>x-bithomp-token</code> header.</p>
+<h3 id='ledger-by-close-time-url-parameters'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>time</td>
+<td>Unix timestamp in seconds (for example, <code>1796624702</code>) or a UTC date and time as ISO 8601 text (for example, <code>2026-12-07T06:25:02.000Z</code>).</td>
+</tr>
+</tbody></table>
+
+<p>For the UTC text example, the URL-encoded path is <code>/api/v2/ledger/2026-12-07T06%3A25%3A02.000Z</code>.</p>
+<h3 id='ledger-by-close-time-query-parameters'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>direction</td>
+<td><code>avg</code></td>
+<td><code>avg</code> selects the closest close time. <code>lte</code> searches at or before the requested time. <code>gte</code> searches at or after it.</td>
+</tr>
+</tbody></table>
+<h3 id='ledger-by-close-time-response-fields'>Response Fields</h3>
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>time</td>
+<td>Integer</td>
+<td>Requested timestamp in Unix seconds.</td>
+</tr>
+<tr>
+<td>closeTime</td>
+<td>Integer</td>
+<td>Close time of the returned ledger in Unix seconds.</td>
+</tr>
+<tr>
+<td>ledgerIndex</td>
+<td>Integer</td>
+<td>Index of the returned ledger on the selected network.</td>
+</tr>
+</tbody></table>
+
+<p>Lookup errors are returned as an <code>error</code> field, for example <code>{&quot;error&quot;:&quot;Invalid date&quot;}</code> or <code>{&quot;error&quot;:&quot;Ledger not found&quot;}</code>. The lookup can return HTTP 200 with an error body.</p>
 <h1 id='ledger-entry'>Ledger entry</h1><h2 id='ledger-entry-by-index'>Ledger entry by index</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/ledgerEntry/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">printData</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
