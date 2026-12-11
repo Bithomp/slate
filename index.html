@@ -1047,6 +1047,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
 
 <ul>
+<li>Documented how the <code>/distribution</code> social preview uses the first three accounts from the <a href="#xrp-xah-distribution"><strong>XRP/XAH distribution</strong></a> response.</li>
 <li>Documented how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> can confirm the recipient is active before creating a private NFT offer.</li>
 <li>Clarified how <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> represents AMM deposits when the list omits the second amount.</li>
 <li>Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> for AMM deposits.</li>
@@ -12236,6 +12237,8 @@ Page where it used on bithomp:
 <h3 id='http-request-89'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/addresses/richlist</code></p>
 <p>For the five highest native balances excluding escrow, use <code>GET https://bithomp.com/api/v2/addresses/richlist?limit=5</code>. The <code>addresses</code> array contains the ranked accounts and their <code>balance</code> in drops. The network-wide <code>summary</code> is still included.</p>
+
+<p>The native Rich List social preview uses the first three entries in <code>addresses</code> from the existing page response. It uses <code>address</code> to display an account avatar and falls back to the shortened address when <code>addressDetails.service</code> and <code>addressDetails.username</code> are absent.</p>
 <h3 id='query-parameters-63'>Query Parameters</h3>
 <table><thead>
 <tr>
