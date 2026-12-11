@@ -1047,6 +1047,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
 
 <ul>
+<li>Documented how the <a href="#list-of-tokens"><strong>token list</strong></a> uses the selected row to prepare a trust line.</li>
 <li>Documented the <a href="#list-of-tokens"><strong>token catalog</strong></a> and <a href="#token-search"><strong>search</strong></a> used by the account Swap picker on XRPL and Xahau.</li>
 <li>Documented how the <code>/distribution</code> social preview uses the first three accounts from the <a href="#xrp-xah-distribution"><strong>XRP/XAH distribution</strong></a> response.</li>
 <li>Documented how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> can confirm the recipient is active before creating a private NFT offer.</li>
@@ -9501,6 +9502,7 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a list of tokens (IOUs) on the Ledger.</p>
+<p>The Add token action on the token list uses the selected row’s <code>currency</code> and <code>issuer</code> to prepare a <code>TrustSet</code>. It rounds <code>supply</code> up to a power of ten for the suggested limit, with a minimum and fallback of 10,000,000.</p>
 <p>The account Swap picker browses this catalog on XRPL and Xahau with <code>limit=20&amp;lptokens=false&amp;priceNativeCurrencySpot=true</code>. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.</p>
 <h3 id='http-request-61'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/tokens</code></p>
