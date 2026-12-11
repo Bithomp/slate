@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 11th of December 2026
 
+- Documented how <a href="#get-information-for-an-address">**Get information for an address**</a> can confirm the recipient is active before creating a private NFT offer.
 - Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions">**DApp Transactions**</a> for AMM deposits.
 
 ### 8th of December 2026
@@ -5593,6 +5594,8 @@ ledgerTimestamp | null | ISO timestamp or unix timestamp (if set the request wil
 obligations | false | Available only on paid API plans. if set to true, the result will include `obligations` object with `holders`, `tokens`, `trustlines` counts. (Not available historically with `ledgerTimestamp`)
 
 For a valid address without a ledger account at the requested ledger, `ledgerInfo.activated` is `false` and `ledgerInfo.balance` can be omitted. For an active account, `ledgerInfo.balance` is the native balance in drops as a string. A missing `ledgerInfo` or a lookup error does not establish that the account is inactive.
+
+Before signing an XRPL `NFTokenCreateOffer` with a `Destination`, including a gift with zero XRP, request the recipient address with `ledgerInfo=true`. If `ledgerInfo.activated` is `false`, the recipient must activate the account before an offer can be created for them.
 
 <aside class="notice">
 Exclude unnecessary parameters to make your request faster.
