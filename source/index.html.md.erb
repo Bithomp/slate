@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 11th of December 2026
 
+- Documented the <a href="#list-of-tokens">**token catalog**</a> and <a href="#token-search">**search**</a> used by the account Swap picker on XRPL and Xahau.
 - Documented how the `/distribution` social preview uses the first three accounts from the <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a> response.
 - Documented how <a href="#get-information-for-an-address">**Get information for an address**</a> can confirm the recipient is active before creating a private NFT offer.
 - Clarified how <a href="#dapp-transactions">**DApp Transactions**</a> represents AMM deposits when the list omits the second amount.
@@ -7459,6 +7460,8 @@ print $data;
 
 This endpoint retrieves a list of tokens (IOUs) on the Ledger.
 
+The account Swap picker browses this catalog on XRPL and Xahau with `limit=20&lptokens=false&priceNativeCurrencySpot=true`. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.
+
 ### HTTP Request
 `GET https://bithomp.com/api/v2/trustlines/tokens`
 
@@ -8385,6 +8388,8 @@ print $data;
 ```
 
 This endpoint searches for tokens (IOUs) on the Ledger by a given item or a part of it (issuer, currency, username, etc.).
+
+The account Swap picker searches this catalog with `limit=20&lptokens=false&priceNativeCurrencySpot=true`. Match a result by both currency and issuer, since multiple issuers can use the same currency code.
 
 ### HTTP Request
 `GET https://bithomp.com/api/v2/trustlines/tokens/search/<item>`
