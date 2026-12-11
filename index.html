@@ -1047,6 +1047,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
 
 <ul>
+<li>Documented the <a href="#list-of-tokens"><strong>token catalog</strong></a> and <a href="#token-search"><strong>search</strong></a> used by the account Swap picker on XRPL and Xahau.</li>
 <li>Documented how the <code>/distribution</code> social preview uses the first three accounts from the <a href="#xrp-xah-distribution"><strong>XRP/XAH distribution</strong></a> response.</li>
 <li>Documented how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> can confirm the recipient is active before creating a private NFT offer.</li>
 <li>Clarified how <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> represents AMM deposits when the list omits the second amount.</li>
@@ -9500,6 +9501,7 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a list of tokens (IOUs) on the Ledger.</p>
+<p>The account Swap picker browses this catalog on XRPL and Xahau with <code>limit=20&amp;lptokens=false&amp;priceNativeCurrencySpot=true</code>. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.</p>
 <h3 id='http-request-61'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/tokens</code></p>
 <h3 id='query-parameters-42'>Query Parameters</h3>
@@ -10800,6 +10802,7 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for tokens (IOUs) on the Ledger by a given item or a part of it (issuer, currency, username, etc.).</p>
+<p>The account Swap picker searches this catalog with <code>limit=20&amp;lptokens=false&amp;priceNativeCurrencySpot=true</code>. Match a result by both currency and issuer, since multiple issuers can use the same currency code.</p>
 <h3 id='http-request-71'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/tokens/search/&lt;item&gt;</code></p>
 <h3 id='url-parameters-38'>URL Parameters</h3>
