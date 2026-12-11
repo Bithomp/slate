@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#11th-of-december-2026" class="toc-h2 toc-link" data-title="11th of December 2026">11th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#8th-of-december-2026" class="toc-h2 toc-link" data-title="8th of December 2026">8th of December 2026</a>
                   </li>
                   <li>
@@ -1041,7 +1044,12 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='8th-of-december-2026'>8th of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
+
+<ul>
+<li>Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> for AMM deposits.</li>
+</ul>
+<h3 id='8th-of-december-2026'>8th of December 2026</h3>
 <ul>
 <li>Documented <a href="#ledger-by-close-time"><strong>Ledger by close time</strong></a>, including how to look up a ledger by timestamp on XRPL and Xahau.</li>
 </ul>
@@ -7351,6 +7359,13 @@ Before downloading the whole list again you can check if it was updated here: <a
 <p>Example filtering by transaction result:</p>
 
 <p><code>GET https://bithomp.com/api/v2/dapp/42697468/transactions?status=tecINSUFFICIENT_RESERVE</code></p>
+
+<p>Example for successful AMM deposits with token details:</p>
+
+<p><code>GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AMMDeposit&amp;status=tesSUCCESS&amp;currencyDetails=true</code></p>
+
+<p>For successful AMM deposits, <code>specification.amount</code> contains the first asset amount specified in the transaction when available. <code>tx.Flags</code> contains the deposit mode. The specified value is exact in single-asset and empty-pool modes. In the two-asset, LP-target and price-limit modes that specify amounts, it is an upper limit. The list response can omit the second asset and does not include balance changes. <code>outcome.deliveredAmount</code> can contain the LP tokens issued to the depositor.</p>
+
 <h3 id='http-request-39'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/dapp/&lt;sourceTag&gt;/transactions</code></p>
 <h3 id='url-parameters-17'>URL Parameters</h3>
