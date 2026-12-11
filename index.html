@@ -1047,6 +1047,7 @@
 <h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
 
 <ul>
+<li>Documented how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> can confirm the recipient is active before creating a private NFT offer.</li>
 <li>Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> for AMM deposits.</li>
 </ul>
 <h3 id='8th-of-december-2026'>8th of December 2026</h3>
@@ -7689,6 +7690,8 @@ Before downloading the whole list again you can check if it was updated here: <a
 </tbody></table>
 
 <p>For a valid address without a ledger account at the requested ledger, <code>ledgerInfo.activated</code> is <code>false</code> and <code>ledgerInfo.balance</code> can be omitted. For an active account, <code>ledgerInfo.balance</code> is the native balance in drops as a string. A missing <code>ledgerInfo</code> or a lookup error does not establish that the account is inactive.</p>
+
+<p>Before signing an XRPL <code>NFTokenCreateOffer</code> with a <code>Destination</code>, including a gift with zero XRP, request the recipient address with <code>ledgerInfo=true</code>. If <code>ledgerInfo.activated</code> is <code>false</code>, the recipient must activate the account before an offer can be created for them.</p>
 
 <aside class="notice">
 Exclude unnecessary parameters to make your request faster.
