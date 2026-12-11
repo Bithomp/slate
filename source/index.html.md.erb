@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 11th of December 2026
 
+- Documented how the <a href="#list-of-tokens">**token list**</a> uses the selected row to prepare a trust line.
 - Documented the <a href="#list-of-tokens">**token catalog**</a> and <a href="#token-search">**search**</a> used by the account Swap picker on XRPL and Xahau.
 - Documented how the `/distribution` social preview uses the first three accounts from the <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a> response.
 - Documented how <a href="#get-information-for-an-address">**Get information for an address**</a> can confirm the recipient is active before creating a private NFT offer.
@@ -7459,6 +7460,8 @@ print $data;
 ```
 
 This endpoint retrieves a list of tokens (IOUs) on the Ledger.
+
+The Add token action on the token list uses the selected row’s `currency` and `issuer` to prepare a `TrustSet`. It rounds `supply` up to a power of ten for the suggested limit, with a minimum and fallback of 10,000,000.
 
 The account Swap picker browses this catalog on XRPL and Xahau with `limit=20&lptokens=false&priceNativeCurrencySpot=true`. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.
 
