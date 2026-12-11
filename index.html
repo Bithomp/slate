@@ -1048,6 +1048,7 @@
 
 <ul>
 <li>Documented how <a href="#get-information-for-an-address"><strong>Get information for an address</strong></a> can confirm the recipient is active before creating a private NFT offer.</li>
+<li>Clarified how <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> represents AMM deposits when the list omits the second amount.</li>
 <li>Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> for AMM deposits.</li>
 </ul>
 <h3 id='8th-of-december-2026'>8th of December 2026</h3>
@@ -7365,7 +7366,7 @@ Before downloading the whole list again you can check if it was updated here: <a
 
 <p><code>GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AMMDeposit&amp;status=tesSUCCESS&amp;currencyDetails=true</code></p>
 
-<p>For successful AMM deposits, <code>specification.amount</code> contains the first asset amount specified in the transaction when available. <code>tx.Flags</code> contains the deposit mode. The specified value is exact in single-asset and empty-pool modes. In the two-asset, LP-target and price-limit modes that specify amounts, it is an upper limit. The list response can omit the second asset and does not include balance changes. <code>outcome.deliveredAmount</code> can contain the LP tokens issued to the depositor.</p>
+<p>For successful AMM deposits, <code>specification.amount</code> contains the first asset amount when available. <code>tx.Flags</code> contains the deposit mode. For modes with two specified amounts, the second is available only if the response includes <code>specification.amount2</code> or <code>tx.Amount2</code>. The list can omit both second-amount fields. Display a two-asset instruction only when both amounts are available. The amounts are exact in single-asset and empty-pool modes, and are maximums in two-asset, LP-target and price-limit modes with specified amounts. The list does not include actual deposit balance changes. <code>outcome.deliveredAmount</code> can contain the LP tokens issued to the depositor.</p>
 
 <h3 id='http-request-39'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/dapp/&lt;sourceTag&gt;/transactions</code></p>
