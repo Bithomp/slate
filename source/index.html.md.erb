@@ -90,6 +90,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 11th of December 2026
 
+- Documented how the `/distribution` social preview uses the first three accounts from the <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a> response.
 - Documented how <a href="#get-information-for-an-address">**Get information for an address**</a> can confirm the recipient is active before creating a private NFT offer.
 - Clarified how <a href="#dapp-transactions">**DApp Transactions**</a> represents AMM deposits when the list omits the second amount.
 - Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions">**DApp Transactions**</a> for AMM deposits.
@@ -9766,6 +9767,8 @@ This endpoint returns the Distribution of XRP/XAH addresses (TOP Holders / Rich 
 `GET https://bithomp.com/api/v2/addresses/richlist`
 
 For the five highest native balances excluding escrow, use `GET https://bithomp.com/api/v2/addresses/richlist?limit=5`. The `addresses` array contains the ranked accounts and their `balance` in drops. The network-wide `summary` is still included.
+
+The native Rich List social preview uses the first three entries in `addresses` from the existing page response. It uses `address` to display an account avatar and falls back to the shortened address when `addressDetails.service` and `addressDetails.username` are absent.
 
 ### Query Parameters
 
