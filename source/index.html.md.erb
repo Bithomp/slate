@@ -94,12 +94,7 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 11th of December 2026
 
-- Documented how the <a href="#list-of-tokens">**token list**</a> uses the selected row to prepare a trust line.
-- Documented the <a href="#list-of-tokens">**token catalog**</a> and <a href="#token-search">**search**</a> used by the account Swap picker on XRPL and Xahau.
-- Documented how the `/distribution` social preview uses the first three accounts from the <a href="#xrp-xah-distribution">**XRP/XAH distribution**</a> response.
-- Documented how <a href="#get-information-for-an-address">**Get information for an address**</a> can confirm the recipient is active before creating a private NFT offer.
-- Clarified how <a href="#dapp-transactions">**DApp Transactions**</a> represents AMM deposits when the list omits the second amount.
-- Documented the amount, mode flags, and LP tokens in <a href="#dapp-transactions">**DApp Transactions**</a> for AMM deposits.
+- Clarified the deposit mode, asset amounts, optional second amount, and issued LP tokens in <a href="#dapp-transactions">**DApp Transactions**</a>.
 
 ### 8th of December 2026
 
@@ -107,18 +102,18 @@ Direct access to fast [resized and cached] images and videos:
 
 ### 5th of December 2026
 
-- Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.
+- Documented MPT holdings, issuance IDs, and authorization fields in <a href="#get-the-list-of-objects-owned-by-an-address">**Account objects**</a> and <a href="#mp-token">**MP Token**</a>.
 
 ### 4th of December 2026
 
-- Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.
+- Clarified calendar comparison modes for daily, weekly, and monthly summaries in <a href="#dapps">**DApps**</a> and <a href="#dapp">**DApp**</a>.
 - Documented moderation fields in <a href="#nft">**NFT**</a>, <a href="#nft-offer">**NFT Offer**</a>, <a href="#nfts">**NFTs**</a>, and <a href="#nft-offers">**NFT Offers**</a> responses.
 - Clarified how <a href="#get-information-for-an-address">**Get information for an address**</a> reports account activation, native balance and lookup errors.
-- Documented the minimal <a href="#nft-2">**URI Token preview request**</a> used in Xahau Box details.
+- Added a <a href="#nft-2">**URI Token**</a> request example with `uri`, `metadata`, and `remarks`.
 
 ### 3rd of December 2026
 
-- Documented how the homepage Top Transfers widget uses <a href="#top-transactions-24h">**Top transactions (24h)**</a> to show the five largest transfers in the past 24 hours.
+- Added a `limit` request example for <a href="#top-transactions-24h">**Top transactions (24h)**</a>.
 
 ### 2nd of December 2026
 
@@ -1882,7 +1877,7 @@ print $data;
 
 This endpoint retrieves information for a requested NFT.
 
-An NFT can include a `moderation` object independently of the media and metadata options. Bithomp hides the media when `moderation.media.status` is `hidden`. `moderation.media.reason` can explain why, for example `rights_holder_complaint` or `stolen`. `moderation.blacklisted` is `true` for a blocklisted NFT. Check both fields when deciding whether to show media or allow trading actions.
+An NFT can include a `moderation` object independently of the media and metadata options. A `moderation.media.status` of `hidden` indicates that the media is hidden. `moderation.media.reason` may contain a reason code such as `rights_holder_complaint` or `stolen`. `moderation.blacklisted` is `true` for a blocklisted NFT.
 
 ### HTTP Request
 
@@ -2057,7 +2052,7 @@ print $data;
 
 This endpoint retrieves information for a requested NFT offer.
 
-The embedded `nftoken` object can include the <a href="#nft">NFT moderation fields</a> in `nftoken.moderation`. Clients can check those fields before displaying an accept action.
+The embedded `nftoken` object can include the <a href="#nft">NFT moderation fields</a> in `nftoken.moderation`.
 
 ### HTTP Request
 
@@ -3724,7 +3719,7 @@ convertCurrencies | null | (Only available on paid API plans) the list of curren
 collectionDetails | false | (Only available on paid API plans) If set to true, each nft will include `collectionDetails` with the collection details. if parameter `assets` is set as `true`, you will also get assets in the `collectionDetails`.
 remarks | false | Xahau only. If set to true, the result includes the URI Token `remarks` array when available. Only supported for a single token request.
 
-For a URI Token preview, request `GET https://xahauexplorer.com/api/v2/nft/<uritokenID>?uri=true&metadata=true&remarks=true`. Use the matching `uritokenID` in the response to identify the token. The preview can use the token URI, metadata, or image remarks when available. XahauExplorer uses this request when a visitor opens a Box containing a URI Token.
+Example request for the URI, metadata, and remarks of a URI Token: `GET https://xahauexplorer.com/api/v2/nft/<uritokenID>?uri=true&metadata=true&remarks=true`.
 
 ### Remarks Fields
 
@@ -5416,7 +5411,7 @@ Example for successful AMM deposits with token details:
 
 `GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AMMDeposit&status=tesSUCCESS&currencyDetails=true`
 
-For successful AMM deposits, `specification.amount` contains the first asset amount when available. `tx.Flags` contains the deposit mode. For modes with two specified amounts, the second is available only if the response includes `specification.amount2` or `tx.Amount2`. The list can omit both second-amount fields. Display a two-asset instruction only when both amounts are available. The amounts are exact in single-asset and empty-pool modes, and are maximums in two-asset, LP-target and price-limit modes with specified amounts. The list does not include actual deposit balance changes. `outcome.deliveredAmount` can contain the LP tokens issued to the depositor.
+For successful AMM deposits, `specification.amount` contains the first asset amount when available. `tx.Flags` contains the deposit mode. For modes with two specified amounts, the second is available only if the response includes `specification.amount2` or `tx.Amount2`. The list can omit both second-amount fields. The amounts are exact in single-asset and empty-pool modes, and are maximums in two-asset, LP-target and price-limit modes with specified amounts. The list does not include actual deposit balance changes. `outcome.deliveredAmount` can contain the LP tokens issued to the depositor.
 
 Example for successful account deletions:
 
@@ -5608,8 +5603,6 @@ ledgerTimestamp | null | ISO timestamp or unix timestamp (if set the request wil
 obligations | false | Available only on paid API plans. if set to true, the result will include `obligations` object with `holders`, `tokens`, `trustlines` counts. (Not available historically with `ledgerTimestamp`)
 
 For a valid address without a ledger account at the requested ledger, `ledgerInfo.activated` is `false` and `ledgerInfo.balance` can be omitted. For an active account, `ledgerInfo.balance` is the native balance in drops as a string. A missing `ledgerInfo` or a lookup error does not establish that the account is inactive.
-
-Before signing an XRPL `NFTokenCreateOffer` with a `Destination`, including a gift with zero XRP, request the recipient address with `ledgerInfo=true`. If `ledgerInfo.activated` is `false`, the recipient must activate the account before an offer can be created for them.
 
 <aside class="notice">
 Exclude unnecessary parameters to make your request faster.
@@ -6361,7 +6354,7 @@ print $ownedObjects;
 
 This endpoint retrieves a list of objects owned by an address, such as trustlines, escrows, offers, etc. (Only available on paid API plans).
 
-To check whether an account has already opted in to an MPT, use `GET https://bithomp.com/api/v2/objects/<address>?types=mptoken`. The API returns all matching objects in `objects` in one response. Look for an entry with `LedgerEntryType: MPToken`, the account in `Account`, and the matching `MPTokenIssuanceID`. The entry establishes that the account opted in. The separate `flags.authorized` field describes the issuer’s authorization.
+The request `GET https://bithomp.com/api/v2/objects/<address>?types=mptoken` returns the account’s MPT holdings in `objects`. Each holding has `LedgerEntryType` set to `MPToken`, the holder in `Account`, and the issuance ID in `MPTokenIssuanceID`. `flags.authorized` indicates whether the issuer has authorized that holding.
 
 ### HTTP Request
 `GET https://bithomp.com/api/v2/objects/<address>`
@@ -7471,10 +7464,6 @@ print $data;
 
 This endpoint retrieves a list of tokens (IOUs) on the Ledger.
 
-The Add token action on the token list uses the selected row’s `currency` and `issuer` to prepare a `TrustSet`. It rounds `supply` up to a power of ten for the suggested limit, with a minimum and fallback of 10,000,000.
-
-The account Swap picker browses this catalog on XRPL and Xahau with `limit=20&lptokens=false&priceNativeCurrencySpot=true`. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.
-
 ### HTTP Request
 `GET https://bithomp.com/api/v2/trustlines/tokens`
 
@@ -8402,7 +8391,7 @@ print $data;
 
 This endpoint searches for tokens (IOUs) on the Ledger by a given item or a part of it (issuer, currency, username, etc.).
 
-The account Swap picker searches this catalog with `limit=20&lptokens=false&priceNativeCurrencySpot=true`. Match a result by both currency and issuer, since multiple issuers can use the same currency code.
+An issued currency is identified by its `currency` and `issuer` together. Multiple issuers can use the same currency code.
 
 ### HTTP Request
 `GET https://bithomp.com/api/v2/trustlines/tokens/search/<item>`
@@ -8729,7 +8718,7 @@ print $data;
 
 This endpoint retrieves information for a specific Multi Purpose Token (MPT) on the Ledger.
 
-Use `issuer` to distinguish an issuer authorization from a holder opt-in. The response’s `mptokenIssuanceID` can be matched against `MPTokenIssuanceID` on an <a href="#get-the-list-of-objects-owned-by-an-address">account’s MPT object</a>.
+`issuer` is the address of the issuance account. `mptokenIssuanceID` matches `MPTokenIssuanceID` on an <a href="#get-the-list-of-objects-owned-by-an-address">account’s MPT holding</a>.
 
 ### HTTP Request
 `GET https://bithomp.com/api/v2/mptoken/<mptokenIssuanceID>`
@@ -9522,15 +9511,12 @@ print $data;
 ```
 
 This endpoint returns the list of the most significant transactions for the last 24 hours. That includes Payments, Checks, Escrows, Token (IOU) payments, etc. (Only available on paid API plans)
-<br>
-Page where it used on bithomp:
-<a href="https://bithomp.com/en/whales">https://bithomp.com/en/whales</a>.
 
 ### HTTP Request
 
 `GET https://bithomp.com/api/v2/transactions/whale`
 
-The Top Transfers widget on the Bithomp homepage uses `GET https://bithomp.com/api/v2/transactions/whale?limit=5` to show the five largest transfers in the past 24 hours.
+Example request for up to five transactions: `GET https://bithomp.com/api/v2/transactions/whale?limit=5`.
 
 ### Query Parameters
 
@@ -9777,16 +9763,11 @@ print $data;
 
 This endpoint returns the Distribution of XRP/XAH addresses (TOP Holders / Rich list), sorted by balance. It also includes the total number of active accounts and the total amount of XRP/XAH.
 
-<br>Page where it used on bithomp:
-<a href="https://bithomp.com/en/distribution">https://bithomp.com/en/distribution</a>.
-
 ### HTTP Request
 
 `GET https://bithomp.com/api/v2/addresses/richlist`
 
 For the five highest native balances excluding escrow, use `GET https://bithomp.com/api/v2/addresses/richlist?limit=5`. The `addresses` array contains the ranked accounts and their `balance` in drops. The network-wide `summary` is still included.
-
-The native Rich List social preview uses the first three entries in `addresses` from the existing page response. It uses `address` to display an account avatar and falls back to the shortened address when `addressDetails.service` and `addressDetails.username` are absent.
 
 ### Query Parameters
 
