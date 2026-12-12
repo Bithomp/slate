@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 12th of December 2026
+
+- Documented where <a href="#dapp-transactions">**DApp Transactions**</a> reports the amount transferred to the destination by a successful `AccountDelete`.
+
 ### 11th of December 2026
 
 - Documented how the <a href="#list-of-tokens">**token list**</a> uses the selected row to prepare a trust line.
@@ -5413,6 +5417,12 @@ Example for successful AMM deposits with token details:
 `GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AMMDeposit&status=tesSUCCESS&currencyDetails=true`
 
 For successful AMM deposits, `specification.amount` contains the first asset amount when available. `tx.Flags` contains the deposit mode. For modes with two specified amounts, the second is available only if the response includes `specification.amount2` or `tx.Amount2`. The list can omit both second-amount fields. Display a two-asset instruction only when both amounts are available. The amounts are exact in single-asset and empty-pool modes, and are maximums in two-asset, LP-target and price-limit modes with specified amounts. The list does not include actual deposit balance changes. `outcome.deliveredAmount` can contain the LP tokens issued to the depositor.
+
+Example for successful account deletions:
+
+`GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AccountDelete&status=tesSUCCESS`
+
+For a successful `AccountDelete`, `service.sentAmount` contains the native amount transferred to the destination after the transaction fee, when available. For example, `{"currency":"XRP","value":"0.8"}` represents 0.8 XRP. The list can omit `outcome.deliveredAmount` for these transactions.
 
 ### HTTP Request
 
