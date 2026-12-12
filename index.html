@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#12th-of-december-2026" class="toc-h2 toc-link" data-title="12th of December 2026">12th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#11th-of-december-2026" class="toc-h2 toc-link" data-title="11th of December 2026">11th of December 2026</a>
                   </li>
                   <li>
@@ -1044,8 +1047,11 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='11th-of-december-2026'>11th of December 2026</h3>
-
+<h1 id='changelog'>Changelog</h1><h3 id='12th-of-december-2026'>12th of December 2026</h3>
+<ul>
+<li>Documented where <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> reports the amount transferred to the destination by a successful <code>AccountDelete</code>.</li>
+</ul>
+<h3 id='11th-of-december-2026'>11th of December 2026</h3>
 <ul>
 <li>Documented how the <a href="#list-of-tokens"><strong>token list</strong></a> uses the selected row to prepare a trust line.</li>
 <li>Documented the <a href="#list-of-tokens"><strong>token catalog</strong></a> and <a href="#token-search"><strong>search</strong></a> used by the account Swap picker on XRPL and Xahau.</li>
@@ -1059,12 +1065,10 @@
 <li>Documented <a href="#ledger-by-close-time"><strong>Ledger by close time</strong></a>, including how to look up a ledger by timestamp on XRPL and Xahau.</li>
 </ul>
 <h3 id='5th-of-december-2026'>5th of December 2026</h3>
-
 <ul>
 <li>Documented how <a href="#get-the-list-of-objects-owned-by-an-address">Account objects</a> and <a href="#mp-token">MP Token</a> identify a repeated MPT opt-in before signing or submission.</li>
 </ul>
 <h3 id='4th-of-december-2026'>4th of December 2026</h3>
-
 <ul>
 <li>Documented how <a href="#dapps">DApps</a> and <a href="#dapp">DApp</a> use the same calendar comparison for 24-hour, 7-day, and 30-day summaries.</li>
 <li>Documented moderation fields in <a href="#nft"><strong>NFT</strong></a>, <a href="#nft-offer"><strong>NFT Offer</strong></a>, <a href="#nfts"><strong>NFTs</strong></a>, and <a href="#nft-offers"><strong>NFT Offers</strong></a> responses.</li>
@@ -5290,6 +5294,7 @@ If you need the freshest ledger state (for example, right after a transaction), 
 <td>Xahau only. If set to true, the result includes the URI Token <code>remarks</code> array when available. Only supported for a single token request.</td>
 </tr>
 </tbody></table>
+
 <p>For a URI Token preview, request <code>GET https://xahauexplorer.com/api/v2/nft/&lt;uritokenID&gt;?uri=true&amp;metadata=true&amp;remarks=true</code>. Use the matching <code>uritokenID</code> in the response to identify the token. The preview can use the token URI, metadata, or image remarks when available. XahauExplorer uses this request when a visitor opens a Box containing a URI Token.</p>
 <h3 id='remarks-fields'>Remarks Fields</h3>
 <table><thead>
@@ -7371,6 +7376,11 @@ Before downloading the whole list again you can check if it was updated here: <a
 
 <p>For successful AMM deposits, <code>specification.amount</code> contains the first asset amount when available. <code>tx.Flags</code> contains the deposit mode. For modes with two specified amounts, the second is available only if the response includes <code>specification.amount2</code> or <code>tx.Amount2</code>. The list can omit both second-amount fields. Display a two-asset instruction only when both amounts are available. The amounts are exact in single-asset and empty-pool modes, and are maximums in two-asset, LP-target and price-limit modes with specified amounts. The list does not include actual deposit balance changes. <code>outcome.deliveredAmount</code> can contain the LP tokens issued to the depositor.</p>
 
+<p>Example for successful account deletions:</p>
+
+<p><code>GET https://bithomp.com/api/v2/dapp/2606210014/transactions?type=AccountDelete&amp;status=tesSUCCESS</code></p>
+
+<p>For a successful <code>AccountDelete</code>, <code>service.sentAmount</code> contains the native amount transferred to the destination after the transaction fee, when available. For example, <code>{&quot;currency&quot;:&quot;XRP&quot;,&quot;value&quot;:&quot;0.8&quot;}</code> represents 0.8 XRP. The list can omit <code>outcome.deliveredAmount</code> for these transactions.</p>
 <h3 id='http-request-39'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/dapp/&lt;sourceTag&gt;/transactions</code></p>
 <h3 id='url-parameters-17'>URL Parameters</h3>
@@ -8501,7 +8511,7 @@ This request with ledger index could be extremely slow and in some cases return 
 </span></code></pre></div>
 <p>This endpoint retrieves a list of objects owned by an address, such as trustlines, escrows, offers, etc. (Only available on paid API plans).</p>
 
-<p>To check whether an account has already opted in to an MPT, use <code>GET https://bithomp.com/api/v2/objects/&lt;address&gt;?types=mptoken</code>. The API returns all matching objects in <code>objects</code> in one response. Look for an entry with <code>LedgerEntryType: MPToken</code>, the account in <code>Account</code>, and the matching <code>MPTokenIssuanceID</code>. The entry establishes that the account opted in. The separate <code>flags.authorized</code> field describes the issuer&rsquo;s authorization.</p>
+<p>To check whether an account has already opted in to an MPT, use <code>GET https://bithomp.com/api/v2/objects/&lt;address&gt;?types=mptoken</code>. The API returns all matching objects in <code>objects</code> in one response. Look for an entry with <code>LedgerEntryType: MPToken</code>, the account in <code>Account</code>, and the matching <code>MPTokenIssuanceID</code>. The entry establishes that the account opted in. The separate <code>flags.authorized</code> field describes the issuer’s authorization.</p>
 <h3 id='http-request-49'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/objects/&lt;address&gt;</code></p>
 <h3 id='url-parameters-24'>URL Parameters</h3>
@@ -9502,7 +9512,9 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint retrieves a list of tokens (IOUs) on the Ledger.</p>
+
 <p>The Add token action on the token list uses the selected row’s <code>currency</code> and <code>issuer</code> to prepare a <code>TrustSet</code>. It rounds <code>supply</code> up to a power of ten for the suggested limit, with a minimum and fallback of 10,000,000.</p>
+
 <p>The account Swap picker browses this catalog on XRPL and Xahau with <code>limit=20&amp;lptokens=false&amp;priceNativeCurrencySpot=true</code>. The catalog can include tokens the account does not hold. A separate swap quote checks whether the selected pair can be traded.</p>
 <h3 id='http-request-61'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/tokens</code></p>
@@ -10804,6 +10816,7 @@ You can retrieve information for MANY currencies in one request:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>This endpoint searches for tokens (IOUs) on the Ledger by a given item or a part of it (issuer, currency, username, etc.).</p>
+
 <p>The account Swap picker searches this catalog with <code>limit=20&amp;lptokens=false&amp;priceNativeCurrencySpot=true</code>. Match a result by both currency and issuer, since multiple issuers can use the same currency code.</p>
 <h3 id='http-request-71'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/trustlines/tokens/search/&lt;item&gt;</code></p>
@@ -11148,7 +11161,7 @@ You can retrieve information for MANY currencies in one request:
 </span></code></pre></div>
 <p>This endpoint retrieves information for a specific Multi Purpose Token (MPT) on the Ledger.</p>
 
-<p>Use <code>issuer</code> to distinguish an issuer authorization from a holder opt-in. The response&rsquo;s <code>mptokenIssuanceID</code> can be matched against <code>MPTokenIssuanceID</code> on an <a href="#get-the-list-of-objects-owned-by-an-address">account&rsquo;s MPT object</a>.</p>
+<p>Use <code>issuer</code> to distinguish an issuer authorization from a holder opt-in. The response’s <code>mptokenIssuanceID</code> can be matched against <code>MPTokenIssuanceID</code> on an <a href="#get-the-list-of-objects-owned-by-an-address">account’s MPT object</a>.</p>
 <h3 id='http-request-76'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/mptoken/&lt;mptokenIssuanceID&gt;</code></p>
 <h3 id='url-parameters-42'>URL Parameters</h3>
@@ -11982,6 +11995,7 @@ Page where it used on bithomp:
 <a href="https://bithomp.com/en/whales">https://bithomp.com/en/whales</a>.</p>
 <h3 id='http-request-85'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/transactions/whale</code></p>
+
 <p>The Top Transfers widget on the Bithomp homepage uses <code>GET https://bithomp.com/api/v2/transactions/whale?limit=5</code> to show the five largest transfers in the past 24 hours.</p>
 <h3 id='query-parameters-59'>Query Parameters</h3>
 <table><thead>
@@ -12241,6 +12255,7 @@ Page where it used on bithomp:
 <a href="https://bithomp.com/en/distribution">https://bithomp.com/en/distribution</a>.</p>
 <h3 id='http-request-89'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/addresses/richlist</code></p>
+
 <p>For the five highest native balances excluding escrow, use <code>GET https://bithomp.com/api/v2/addresses/richlist?limit=5</code>. The <code>addresses</code> array contains the ranked accounts and their <code>balance</code> in drops. The network-wide <code>summary</code> is still included.</p>
 
 <p>The native Rich List social preview uses the first three entries in <code>addresses</code> from the existing page response. It uses <code>address</code> to display an account avatar and falls back to the shortened address when <code>addressDetails.service</code> and <code>addressDetails.username</code> are absent.</p>
@@ -12278,11 +12293,11 @@ Page where it used on bithomp:
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>Find a ledger by its close time on XRPL or Xahau. Use <code>direction=lte</code> for historical lookups that need a ledger at or before the requested time. Check the returned <code>closeTime</code> if the request falls outside the available ledger history.</p>
-<h3 id='ledger-by-close-time-http-request'>HTTP Request</h3>
+<h3 id='http-request-90'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/ledger/&lt;time&gt;</code></p>
 
 <p>For Xahau Mainnet, use <code>https://xahauexplorer.com/api/v2/ledger/&lt;time&gt;</code>. Pass your API key in the <code>x-bithomp-token</code> header.</p>
-<h3 id='ledger-by-close-time-url-parameters'>URL Parameters</h3>
+<h3 id='url-parameters-49'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12296,7 +12311,7 @@ Page where it used on bithomp:
 </tbody></table>
 
 <p>For the UTC text example, the URL-encoded path is <code>/api/v2/ledger/2026-12-07T06%3A25%3A02.000Z</code>.</p>
-<h3 id='ledger-by-close-time-query-parameters'>Query Parameters</h3>
+<h3 id='query-parameters-64'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12310,7 +12325,7 @@ Page where it used on bithomp:
 <td><code>avg</code> selects the closest close time. <code>lte</code> searches at or before the requested time. <code>gte</code> searches at or after it.</td>
 </tr>
 </tbody></table>
-<h3 id='ledger-by-close-time-response-fields'>Response Fields</h3>
+<h3 id='response-fields-6'>Response Fields</h3>
 <table><thead>
 <tr>
 <th>Field</th>
@@ -12408,9 +12423,9 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/en/object/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8" style="word-break:break-word;">https://bithomp.com/en/object/0802E4E7EACC17414747174474487E9DF24CFDB61DD12C58B09D9EFB42C7F8C8</a>.</p>
-<h3 id='http-request-90'>HTTP Request</h3>
+<h3 id='http-request-91'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/ledgerEntry/&lt;index&gt;</code></p>
-<h3 id='url-parameters-49'>URL Parameters</h3>
+<h3 id='url-parameters-50'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12422,7 +12437,7 @@ Page where it used on bithomp:
 <td>The index of the ledger entry to retrieve</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-64'>Query Parameters</h3>
+<h3 id='query-parameters-65'>Query Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -12486,7 +12501,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/activations">https://bithomp.com/activations</a>.</p>
-<h3 id='http-request-91'>HTTP Request</h3>
+<h3 id='http-request-92'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/account-chart</code></p>
 <h3 id='response-format-10'>Response Format</h3>
 <table><thead>
@@ -12550,7 +12565,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/genesis">https://bithomp.com/genesis</a>.</p>
-<h3 id='http-request-92'>HTTP Request</h3>
+<h3 id='http-request-93'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/genesis</code></p>
 <h3 id='response-format-11'>Response Format</h3>
 <table><thead>
@@ -12668,7 +12683,7 @@ Page where it used on bithomp:
 <br>
 Page where it used on bithomp:
 <a href="https://bithomp.com/alerts">https://bithomp.com/alerts</a>.</p>
-<h3 id='http-request-93'>HTTP Request</h3>
+<h3 id='http-request-94'>HTTP Request</h3>
 <p><code>GET https://bithomp.com/api/v2/price/xrp/alerts</code></p>
 <h3 id='response-format-12'>Response Format</h3>
 <table><thead>
