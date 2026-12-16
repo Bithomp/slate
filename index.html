@@ -323,6 +323,9 @@
             <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#16th-of-december-2026" class="toc-h2 toc-link" data-title="16th of December 2026">16th of December 2026</a>
+                  </li>
+                  <li>
                     <a href="#12th-of-december-2026" class="toc-h2 toc-link" data-title="12th of December 2026">12th of December 2026</a>
                   </li>
                   <li>
@@ -835,6 +838,9 @@
             <a href="#xrp-xah" class="toc-h1 toc-link" data-title="XRP/XAH">XRP/XAH</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#native-token-allocation" class="toc-h2 toc-link" data-title="Native token allocation">Native token allocation</a>
+                  </li>
+                  <li>
                     <a href="#xrp-xah-distribution" class="toc-h2 toc-link" data-title="XRP/XAH distribution">XRP/XAH distribution</a>
                   </li>
               </ul>
@@ -1047,7 +1053,11 @@
 <ul>
 <li><a href="https://bithomp.com/admin">Request an API key</a></li>
 </ul>
-<h1 id='changelog'>Changelog</h1><h3 id='12th-of-december-2026'>12th of December 2026</h3>
+<h1 id='changelog'>Changelog</h1><h3 id='16th-of-december-2026'>16th of December 2026</h3>
+<ul>
+<li>Documented <a href="#native-token-allocation"><strong>Native token allocation</strong></a> for XRP and XAH, including the separate <code>treasury</code> and <code>blackholed</code> categories on Xahau.</li>
+</ul>
+<h3 id='12th-of-december-2026'>12th of December 2026</h3>
 <ul>
 <li>Documented where <a href="#dapp-transactions"><strong>DApp Transactions</strong></a> reports the amount transferred to the destination by a successful <code>AccountDelete</code>.</li>
 </ul>
@@ -12194,7 +12204,119 @@ Page where it used on bithomp:
 <td>The number of transactions to return. (More than 100 is available for the Standard plan and higher).</td>
 </tr>
 </tbody></table>
-<h1 id='xrp-xah'>XRP/XAH</h1><h2 id='xrp-xah-distribution'>XRP/XAH distribution</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/addresses/richlist?escrow=short"</span>
+<h1 id='xrp-xah'>XRP/XAH</h1><h2 id='native-token-allocation'>Native token allocation</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://xahauexplorer.com/api/v2/token/XAH/allocation"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
+</code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="nx">bithompRequest</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://xahauexplorer.com/api/v2/token/XAH/allocation</span><span class="dl">"</span><span class="p">,</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">);</span>
+</code></pre></div><div class="highlight"><pre class="highlight php tab-php"><code><span class="nv">$data</span> <span class="o">=</span> <span class="nf">curl_bithomp</span><span class="p">(</span><span class="s2">"https://xahauexplorer.com/api/v2/token/XAH/allocation"</span><span class="p">);</span>
+<span class="k">print</span> <span class="nv">$data</span><span class="p">;</span>
+</code></pre></div>
+<blockquote>
+<p>Example response for XAH</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1797440017</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"maxCoins"</span><span class="p">:</span><span class="w"> </span><span class="s2">"100000000000000000"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"totalCoins"</span><span class="p">:</span><span class="w"> </span><span class="s2">"660948868559609"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"burned"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6936091914856"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"distribution"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"treasury"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"340598854496257"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"51.531801"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rest"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"150355581219925"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"22.748444"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"72055860271442"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.901881"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"notActive3"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"37082939072747"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.610561"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blackholed"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"21187348959122"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.205596"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"notActive2"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"18881007145280"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.856652"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"notActive1"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9457122030443"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.430840"</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ripple"</span><span class="p">,</span><span class="w"> </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9623931"</span><span class="p">,</span><span class="w"> </span><span class="nl">"percentage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.000001"</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Returns the current native token supply and its breakdown by category, ordered by amount from highest to lowest.</p>
+<h3 id='allocation-requests'>Allocation requests</h3>
+<ul>
+<li><code>GET https://bithomp.com/api/v2/token/XRP/allocation</code></li>
+<li><code>GET https://xahauexplorer.com/api/v2/token/XAH/allocation</code></li>
+</ul>
+
+<p>Use <code>XRP</code> on XRPL and <code>XAH</code> on Xahau as the currency in the path. This endpoint takes no query parameters.</p>
+<h3 id='allocation-response-fields'>Allocation response fields</h3>
+<p>Amounts are decimal strings in drops. One XRP or XAH equals 1,000,000 drops.</p>
+
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><code>updatedAt</code></td>
+<td>Unix timestamp of the snapshot in seconds.</td>
+</tr>
+<tr>
+<td><code>totalCoins</code></td>
+<td>Current supply, already net of burned coins.</td>
+</tr>
+<tr>
+<td><code>maxCoins</code></td>
+<td>Original XRP supply in drops. Xahau returns the same legacy value. Use <code>totalCoins</code> for the current XAH supply.</td>
+</tr>
+<tr>
+<td><code>burned</code></td>
+<td>Cumulative amount burned.</td>
+</tr>
+<tr>
+<td><code>distribution[].category</code></td>
+<td>Category identifier. The categories present can vary by network and snapshot.</td>
+</tr>
+<tr>
+<td><code>distribution[].amount</code></td>
+<td>Amount in this category.</td>
+</tr>
+<tr>
+<td><code>distribution[].percentage</code></td>
+<td>Share of <code>totalCoins</code> as a percentage, expressed as a string with six decimal places.</td>
+</tr>
+</tbody></table>
+<h3 id='allocation-categories'>Allocation categories</h3>
+<table><thead>
+<tr>
+<th>Category</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><code>treasury</code></td>
+<td>Xahau treasury balances, reported separately from <code>blackholed</code>.</td>
+</tr>
+<tr>
+<td><code>blackholed</code></td>
+<td>Balances in accounts with signing permanently disabled, excluding separately reported treasury balances.</td>
+</tr>
+<tr>
+<td><code>ripple</code>, <code>service</code>, <code>rest</code></td>
+<td>Ripple accounts, other known services and remaining active accounts, respectively.</td>
+</tr>
+<tr>
+<td><code>escrowRipple</code>, <code>escrowService</code>, <code>escrowRest</code></td>
+<td>Amounts held in escrow by Ripple, other known services and other accounts, respectively.</td>
+</tr>
+<tr>
+<td><code>amm</code></td>
+<td>Native tokens held in AMM pools.</td>
+</tr>
+<tr>
+<td><code>notActive1</code>, <code>notActive2</code>, <code>notActive3</code>, <code>notActive5</code>, <code>notActive10</code></td>
+<td>Account balances grouped by time since the last submitted transaction, in years (1–2, 2–3, 3–5, 5–10 and 10+).</td>
+</tr>
+</tbody></table>
+<h3 id='allocation-errors'>Allocation errors</h3>
+<p>Check the <code>error</code> field even when the HTTP status is 200.</p>
+
+<ul>
+<li><code>Invalid token identifier</code> for an invalid currency in the path, such as <code>/v2/token/USD/allocation</code>.</li>
+<li><code>Allocation information is only available for the native token</code> for an issued token or MPT.</li>
+<li><code>No allocation information is found</code> if allocation data is unavailable.</li>
+</ul>
+<h2 id='xrp-xah-distribution'>XRP/XAH distribution</h2><div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://bithomp.com/api/v2/addresses/richlist?escrow=short"</span>
   <span class="nt">-H</span> <span class="s2">"x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"</span>
 </code></pre></div><div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">function</span> <span class="nx">printData</span><span class="p">(</span><span class="nx">json</span><span class="p">)</span> <span class="p">{</span>
   <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">json</span><span class="p">,</span> <span class="kc">undefined</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
