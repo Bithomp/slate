@@ -88,6 +88,10 @@ Direct access to fast [resized and cached] images and videos:
 
 # Changelog
 
+### 16th of December 2026
+
+- Documented <a href="#native-token-allocation">**Native token allocation**</a> for XRP and XAH, including the separate `treasury` and `blackholed` categories on Xahau.
+
 ### 12th of December 2026
 
 - Documented where <a href="#dapp-transactions">**DApp Transactions**</a> reports the amount transferred to the destination by a successful `AccountDelete`.
@@ -9708,6 +9712,85 @@ transactionType | null | - to filter specific transaction types, for example `Pa
 limit | 100 | The number of transactions to return. (More than 100 is available for the Standard plan and higher).
 
 # XRP/XAH
+
+## Native token allocation
+
+```shell
+curl "https://xahauexplorer.com/api/v2/token/XAH/allocation" \
+  -H "x-bithomp-token: abcd-abcd-0000-abcd-0123abcdabcd"
+```
+
+```javascript
+bithompRequest("https://xahauexplorer.com/api/v2/token/XAH/allocation", console.log);
+```
+
+```php
+$data = curl_bithomp("https://xahauexplorer.com/api/v2/token/XAH/allocation");
+print $data;
+```
+
+> Example response for XAH
+
+```json
+{
+  "updatedAt": 1797440017,
+  "maxCoins": "100000000000000000",
+  "totalCoins": "660948868559609",
+  "burned": "6936091914856",
+  "distribution": [
+    { "category": "treasury", "amount": "340598854496257", "percentage": "51.531801" },
+    { "category": "rest", "amount": "150355581219925", "percentage": "22.748444" },
+    { "category": "service", "amount": "72055860271442", "percentage": "10.901881" },
+    { "category": "notActive3", "amount": "37082939072747", "percentage": "5.610561" },
+    { "category": "blackholed", "amount": "21187348959122", "percentage": "3.205596" },
+    { "category": "notActive2", "amount": "18881007145280", "percentage": "2.856652" },
+    { "category": "notActive1", "amount": "9457122030443", "percentage": "1.430840" },
+    { "category": "ripple", "amount": "9623931", "percentage": "0.000001" }
+  ]
+}
+```
+
+Returns the current native token supply and its breakdown by category, ordered by amount from highest to lowest.
+
+### Allocation requests
+
+- `GET https://bithomp.com/api/v2/token/XRP/allocation`
+- `GET https://xahauexplorer.com/api/v2/token/XAH/allocation`
+
+Use `XRP` on XRPL and `XAH` on Xahau as the currency in the path. This endpoint takes no query parameters.
+
+### Allocation response fields
+
+Amounts are decimal strings in drops. One XRP or XAH equals 1,000,000 drops.
+
+Field | Description
+----- | -----------
+`updatedAt` | Unix timestamp of the snapshot in seconds.
+`totalCoins` | Current supply, already net of burned coins.
+`maxCoins` | Original XRP supply in drops. Xahau returns the same legacy value. Use `totalCoins` for the current XAH supply.
+`burned` | Cumulative amount burned.
+`distribution[].category` | Category identifier. The categories present can vary by network and snapshot.
+`distribution[].amount` | Amount in this category.
+`distribution[].percentage` | Share of `totalCoins` as a percentage, expressed as a string with six decimal places.
+
+### Allocation categories
+
+Category | Description
+-------- | -----------
+`treasury` | Xahau treasury balances, reported separately from `blackholed`.
+`blackholed` | Balances in accounts with signing permanently disabled, excluding separately reported treasury balances.
+`ripple`, `service`, `rest` | Ripple accounts, other known services and remaining active accounts, respectively.
+`escrowRipple`, `escrowService`, `escrowRest` | Amounts held in escrow by Ripple, other known services and other accounts, respectively.
+`amm` | Native tokens held in AMM pools.
+`notActive1`, `notActive2`, `notActive3`, `notActive5`, `notActive10` | Account balances grouped by time since the last submitted transaction, in years (1–2, 2–3, 3–5, 5–10 and 10+).
+
+### Allocation errors
+
+Check the `error` field even when the HTTP status is 200.
+
+- `Invalid token identifier` for an invalid currency in the path, such as `/v2/token/USD/allocation`.
+- `Allocation information is only available for the native token` for an issued token or MPT.
+- `No allocation information is found` if allocation data is unavailable.
 
 ## XRP/XAH distribution
 
